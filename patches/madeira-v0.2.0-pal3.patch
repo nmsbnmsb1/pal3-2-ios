@@ -1,0 +1,3212 @@
+diff --git a/app/Madeira.xcodeproj/project.pbxproj b/app/Madeira.xcodeproj/project.pbxproj
+index 5d6c310..a6c90fd 100644
+--- a/app/Madeira.xcodeproj/project.pbxproj
++++ b/app/Madeira.xcodeproj/project.pbxproj
+@@ -7,6 +7,8 @@
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
++		C1000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C3000001 /* InfoPlist.strings */; };
++		PAL10002 /* PalIOSSingleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = PAL10001 /* PalIOSSingleGame.swift */; };
+ 		A1000E07 /* EpicCloudSaves.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000E07 /* EpicCloudSaves.swift */; };
+ 		A1000E06 /* EpicCloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000E06 /* EpicCloud.swift */; };
+ 		A1000520 /* MadeiraDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000520 /* MadeiraDock.swift */; };
+@@ -162,7 +164,6 @@
+ 		C1000F01 /* PhonePointer.m in Sources */ = {isa = PBXBuildFile; fileRef = C2000F01 /* PhonePointer.m */; };
+ 		A1000080 /* arm64ec-windows in Resources */ = {isa = PBXBuildFile; fileRef = A2000080 /* arm64ec-windows */; };
+ 		A1000210 /* i386-windows in Resources */ = {isa = PBXBuildFile; fileRef = A2000210 /* i386-windows */; };
+-		A1000081 /* x86_64-vcruntime in Resources */ = {isa = PBXBuildFile; fileRef = A2000081 /* x86_64-vcruntime */; };
+ 		A1000082 /* x86_64-opengl in Resources */ = {isa = PBXBuildFile; fileRef = A2000082 /* x86_64-opengl */; };
+ 		A1000090 /* libgnutls.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000090 /* libgnutls.a */; };
+ 		A1000091 /* libhogweed.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000091 /* libhogweed.a */; };
+@@ -284,6 +285,9 @@
+ /* End PBXCopyFilesBuildPhase section */
+ 
+ /* Begin PBXFileReference section */
++		C2000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
++		C2000002 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
++		PAL10001 /* PalIOSSingleGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalIOSSingleGame.swift; sourceTree = "<group>"; };
+ 		A2000E07 /* EpicCloudSaves.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftEpic/EpicCloudSaves.swift"; sourceTree = "<group>"; };
+ 		A2000E06 /* EpicCloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EpicCloud.swift"; sourceTree = "<group>"; };
+ 		A2000520 /* MadeiraDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MadeiraDock.swift"; sourceTree = "<group>"; };
+@@ -457,7 +461,6 @@
+ 		A2000248 /* PadOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PadOutput.h; sourceTree = "<group>"; };
+ 		A2000080 /* arm64ec-windows */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "arm64ec-windows"; sourceTree = "<group>"; };
+ 		A2000210 /* i386-windows */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "i386-windows"; sourceTree = "<group>"; };
+-		A2000081 /* x86_64-vcruntime */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "x86_64-vcruntime"; sourceTree = "<group>"; };
+ 		A2000082 /* x86_64-opengl */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "x86_64-opengl"; sourceTree = "<group>"; };
+ 		A2000090 /* libgnutls.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libgnutls.a; sourceTree = "<group>"; };
+ 		A2000091 /* libhogweed.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libhogweed.a; sourceTree = "<group>"; };
+@@ -593,6 +596,7 @@
+ /* End PBXFrameworksBuildPhase section */
+ 
+ /* Begin PBXGroup section */
++		C3000001 /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (C2000001 /* en */, C2000002 /* zh-Hans */,); name = InfoPlist.strings; sourceTree = "<group>"; };
+ 		A4000001 = {
+ 			isa = PBXGroup;
+ 			children = (
+@@ -607,6 +611,8 @@
+ 		A4000002 /* Madeira */ = {
+ 			isa = PBXGroup;
+ 			children = (
++				PAL10001 /* PalIOSSingleGame.swift */,
++				C3000001 /* InfoPlist.strings */,
+ 				B31D214EB6F64F7E730134B5 /* MemoryHostTest.m */,
+ 				32607841304656C675DB52CF /* MemoryHostTest.h */,
+ 				36023A5C635793C3C00F4FA5 /* MemoryHostProtocol.h */,
+@@ -785,7 +791,6 @@
+ 				A2000707 /* vulkan */,
+ 				A20000D1 /* d3d12 */,
+ 				A20000D2 /* licenses */,
+-				A2000081 /* x86_64-vcruntime */,
+ 				A2000082 /* x86_64-opengl */,
+ 				A2000040 /* prefix-template.tar.gz */,
+ 				A2000094 /* cacert.pem */,
+@@ -971,6 +976,7 @@
+ 			knownRegions = (
+ 				en,
+ 				Base,
++				"zh-Hans",
+ 				de,
+ 				es,
+ 				ko,
+@@ -1004,11 +1010,11 @@
+ 				A1000707 /* vulkan in Resources */,
+ 				A10000D1 /* d3d12 in Resources */,
+ 				A10000D2 /* licenses in Resources */,
+-				A1000081 /* x86_64-vcruntime in Resources */,
+ 				A1000082 /* x86_64-opengl in Resources */,
+ 				A1000040 /* prefix-template.tar.gz in Resources */,
+ 				A1000094 /* cacert.pem in Resources */,
+ 				A1009C03 /* Localizable.xcstrings in Resources */,
++				C1000001 /* InfoPlist.strings in Resources */,
+ 				A1000910 /* Assets.xcassets in Resources */,
+ 				B1000004 /* madeira-jit.js in Resources */,
+ 				B100CA02 /* Give-to-Claude-with-log-and-cfg.txt in Resources */,
+@@ -1078,6 +1084,7 @@
+ 			isa = PBXSourcesBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
++				PAL10002 /* PalIOSSingleGame.swift in Sources */,
+ 				5A864326ABA078F978B4C2F1 /* MemoryHostTest.m in Sources */,
+ 				5271C4AE571BDF56B9E51EAA /* DonorPool.m in Sources */,
+ 				A1000520 /* MadeiraDock.swift in Sources */,
+diff --git a/app/Madeira/ConfigCatalog.swift b/app/Madeira/ConfigCatalog.swift
+index 8d67292..3075e75 100644
+--- a/app/Madeira/ConfigCatalog.swift
++++ b/app/Madeira/ConfigCatalog.swift
+@@ -49,11 +49,25 @@ struct AllSettingsView: View {
+     @State private var newKey = ""
+     @State private var newValue = ""
+ 
++    fileprivate static func hiddenStoreKey(_ key: String) -> Bool {
++        key == "background-download" || [
++            "env.MADEIRA_STEAM", "env.MADEIRA_NO_STEAM_", "env.MADEIRA_DOCK", "env.MADEIRA_GOG",
++            "env.MADEIRA_EPIC", "env.MADEIRA_EA", "env.MADEIRA_ITCH",
++            "env.MADEIRA_STORE_", "env.MADEIRA_BACKGROUND_DOWNLOADS"
++        ].contains(where: key.hasPrefix)
++    }
++
++    private func hiddenStoreOption(_ option: ConfigOption) -> Bool {
++        guard PalIOSBuild.singleGame else { return false }
++        return option.category == "Steam & Dock" || Self.hiddenStoreKey(option.key)
++    }
++
+     private func matches(_ o: ConfigOption) -> Bool {
+         search.isEmpty || [o.key, o.title, o.note, o.category].contains { $0.localizedCaseInsensitiveContains(search) }
+     }
+     private var otherKeys: [String] {
+-        values.keys.filter { !ConfigCatalog.keys.contains($0) && (search.isEmpty || $0.localizedCaseInsensitiveContains(search)) }.sorted()
++        values.keys.filter { !ConfigCatalog.keys.contains($0) && (!PalIOSBuild.singleGame || !Self.hiddenStoreKey($0)) }
++            .filter { search.isEmpty || $0.localizedCaseInsensitiveContains(search) }.sorted()
+     }
+ 
+     private func binding(_ key: String) -> Binding<String?> {
+@@ -80,7 +94,7 @@ struct AllSettingsView: View {
+                 }
+                 ForEach(ConfigCatalog.categories, id: \.self) { category in
+                     let options = ConfigCatalog.generated.filter {
+-                        $0.category == category && !RuntimeMemorySyncSettings.featuredKeys.contains($0.key) && matches($0)
++                        $0.category == category && !RuntimeMemorySyncSettings.featuredKeys.contains($0.key) && !hiddenStoreOption($0) && matches($0)
+                     }
+                     if !options.isEmpty {
+                         Section(category) {
+@@ -194,7 +208,8 @@ struct SettingsSearchResults: View {
+ 
+     private var hits: [ConfigOption] {
+         ConfigCatalog.generated.filter { o in
+-            !RuntimeMemorySyncSettings.featuredKeys.contains(o.key)
++            (!PalIOSBuild.singleGame || (o.category != "Steam & Dock" && !AllSettingsView.hiddenStoreKey(o.key)))
++                && !RuntimeMemorySyncSettings.featuredKeys.contains(o.key)
+                 && [o.key, o.title, o.note, o.category].contains { $0.localizedCaseInsensitiveContains(query) }
+         }
+     }
+diff --git a/app/Madeira/ContentView.swift b/app/Madeira/ContentView.swift
+index 0c85315..48bb300 100644
+--- a/app/Madeira/ContentView.swift
++++ b/app/Madeira/ContentView.swift
+@@ -212,6 +212,11 @@ final class MetalBackedView: UIView {
+     /// The layout used for the presented layer and for touch mapping: a
+     /// library session's Aspect & scaling choice (LibraryModel.displayMode);
+     /// Fit everywhere else, which is what the developer interface always did.
++    private var librarySessionActive: Bool {
++        let library = LibraryModel.shared
++        return library.current != nil || library.preparing != nil
++    }
++
+     private func effectiveDisplayMode() -> DisplayMode {
+         let library = LibraryModel.shared
+         return library.current != nil ? library.displayMode : .fit
+@@ -326,12 +331,18 @@ final class MetalBackedView: UIView {
+         }
+     }
+ 
++    private var lastControlsSyncBounds = CGRect.null
++
+     override func layoutSubviews() {
+         super.layoutSubviews()
+         if let w = window {
+             applyDisplayMode(reason: "layout")
+             let full = convert(bounds, to: w)
+             winios_set_compositor_frame(full.minX, full.minY, full.width, full.height)
++            if PalIOSBuild.singleGame && librarySessionActive && bounds != lastControlsSyncBounds {
++                lastControlsSyncBounds = bounds
++                TouchControlsHost.attach()
++            }
+         }
+     }
+ 
+@@ -1320,7 +1331,20 @@ struct ContentView: View {
+          * two-column selection behaviour. */
+         NavigationStack {
+             Group {
+-                if library.enabled && library.current != nil {
++                if PalIOSBuild.singleGame && library.current != nil {
++                    sessionBody
++                        .navigationBarHidden(true)
++                } else if PalIOSBuild.singleGame {
++                    PalIOSHome(onPlay: {
++                        PalIOSBuild.configureDefaults()
++                        library.enabled = true
++                        LibraryController.shared.configure(enabled: true, ownsInput: true)
++                        launchLibraryEntry(PalIOSBuild.makeLibraryEntry())
++                    }, onEnableJIT: { onSetupFailure in
++                        enableJIT(onSetupFailure: onSetupFailure)
++                    }, startDock: { startDock($0, compactPool: $1) })
++                    .toolbar(.hidden, for: .navigationBar)
++                } else if library.enabled && library.current != nil {
+                     sessionBody
+                         .navigationBarHidden(true)
+                 } else if library.enabled {
+@@ -1330,7 +1354,8 @@ struct ContentView: View {
+                     developerBody
+                 }
+             }
+-            .navigationTitle("Madeira")
++            .background(PalIOSOrientationRequest(landscape: PalIOSBuild.singleGame && library.current != nil).frame(width: 0, height: 0))
++            .navigationTitle(PalIOSBuild.singleGame ? "" : "Madeira")
+             .navigationBarTitleDisplayMode(.inline)
+             .toolbarBackground(.regularMaterial, for: .navigationBar)
+             // The library keeps a material bar only before iOS 26. From iOS 26 the
+@@ -1353,7 +1378,7 @@ struct ContentView: View {
+                 Button("Enable JIT") { library.jitNotice = nil; enableJIT() }
+                 Button("Later", role: .cancel) { library.jitNotice = nil }
+             } message: { Text(library.jitNotice ?? "") }
+-            .sheet(isPresented: $jitCoordinator.showSetup) { JITSetupView() }
++            .sheet(isPresented: Binding(get: { jitCoordinator.showSetup && (!PalIOSBuild.singleGame || library.current == nil) }, set: { if !$0 { jitCoordinator.showSetup = false } })) { JITSetupView() }
+             // A Steam game's saves may not be the latest (cloudClear).
+             .alert(library.cloudNotice?.title ?? "Steam Cloud", isPresented: Binding(get: { library.cloudNotice != nil },
+                                                                                      set: { if !$0 { library.cloudNotice = nil } })) {
+@@ -1385,22 +1410,23 @@ struct ContentView: View {
+                 logEntitlementStatus()
+                 logStore.log("[build] \(BuildStamp.text)")
+                 DeviceDiagnostics.logStartup()
+-                DockOffline.begin()
+-                FrontendChoice.logStartup()
+-                DeviceLoadDiagnostics.start()
+-                // Madeira Dock: an unconsumed sign-in transfer from an earlier run goes.
+-                if wine_process_is_running() == 0 { MadeiraDock.cleanup() }
+-                // madeira-bcd: the Dock's Reset sets the VC++ markers back to a new prefix's
+-                // values, read from the bundled prefix template (DockReset.swift).
+-                DockReset.baselineProvider = { DockReset.templateRegistry { madeira_extract_prefix_tgz($0, $1) } }
++                if PalIOSBuild.singleGame {
++                    PalIOSBuild.logStartup(installed: false)
++                } else {
++                    DockOffline.begin()
++                    FrontendChoice.logStartup()
++                    DeviceLoadDiagnostics.start()
++                    if wine_process_is_running() == 0 { MadeiraDock.cleanup() }
++                    DockReset.baselineProvider = { DockReset.templateRegistry { madeira_extract_prefix_tgz($0, $1) } }
++                }
+             }
+             .onReceive(NotificationCenter.default.publisher(for: SteamSignIn.didChange)) { _ in
+-                if !SteamSignIn.isSignedIn { MadeiraDock.cleanup() }
++                if !PalIOSBuild.singleGame && !SteamSignIn.isSignedIn { MadeiraDock.cleanup() }
+             }
+             // A Home Screen shortcut (madeira://play?exe=...) starts its library entry,
+             // now or, from a cold start, once the library is up.
+-            .onReceive(ShortcutRouter.shared.$pendingExe) { _ in launchPendingShortcut() }
+-            .onChange(of: library.enabled) { _, _ in launchPendingShortcut() }
++            .onReceive(ShortcutRouter.shared.$pendingExe) { _ in if !PalIOSBuild.singleGame { launchPendingShortcut() } }
++            .onChange(of: library.enabled) { _, _ in if !PalIOSBuild.singleGame { launchPendingShortcut() } }
+         }
+     }
+ 
+@@ -2406,7 +2432,9 @@ struct ContentView: View {
+         }
+     }
+ 
+-    private func enableJIT() {
++    private func enableJIT() { enableJIT(onSetupFailure: nil) }
++
++    private func enableJIT(onSetupFailure: (() -> Void)?) {
+         // Explains why JIT cannot be enabled on a copy signed without get-task-allow; 0 opens StikDebug regardless.
+         // A debugger can attach only to a process whose signature carries
+         // get-task-allow (a development signature). A copy signed with a
+@@ -2419,6 +2447,7 @@ struct ContentView: View {
+                                 SigningStatus.current.flags), level: .error)
+             if library.enabled { library.error = SigningStatus.notDebuggableMessage }
+             launchAfterJITEnded(started: false)
++            onSetupFailure?()
+             return
+         }
+         jitStatus = .testing
+@@ -2435,11 +2464,51 @@ struct ContentView: View {
+                 if let coordinatorError = failure as? JITCoordinator.CoordinatorError,
+                    case .setupRequired = coordinatorError {
+                     jitStatus = .unknown
++                    onSetupFailure?()
+                     return
+                 }
+                 jitStatus = .unavailable
+                 logStore.log("Failed to enable JIT: \(failure.localizedDescription)", level: .error)
+                 if library.enabled { library.error = failure.localizedDescription }
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
++                onSetupFailure?()
+             }
+         }
+     }
+@@ -2741,15 +2810,18 @@ struct ContentView: View {
+         }
+         // Steam downloads wait for the session, and the app's own Steam connection closes
+         // before Valve's client signs in with the same account (SteamOwnedLibrary).
++        if !PalIOSBuild.singleGame {
+         SteamOwnedLibrary.shared.sessionChanged(active: true)
+         GOGLibrary.shared.sessionChanged(active: true)
+         ItchLibrary.shared.sessionChanged(active: true)
+         EpicLibrary.shared.sessionChanged(active: true)
+         EALibrary.shared.sessionChanged(active: true)
++        }
+         /* ml1095: one config file. Written once from any legacy madeira-*.txt. */
+         MadeiraConfig.migrateLegacy { self.logStore.log($0) }
+         MadeiraConfig.deleteLegacyFiles { self.logStore.log($0) }   /* ml1096: the old files go once the cfg exists */
+         /* ml2100: XInput (default) or the HID controller; before the wineserver starts. */
++        if PalIOSBuild.singleGame { setenv("MADEIRA_PAD_EARLY_SLOT", "1", 1) }
+         GamepadInput.shared.beginPadSession()
+         /* ml1990: player 1 exists before the game enumerates XInput. */
+         GamepadInput.shared.reserveSessionSlot(touchControls: TouchControlsModel.shared.offersControllerInput)
+@@ -3804,7 +3876,7 @@ struct ContentView: View {
+         logStore.log("Wine prefix: \(winePrefixPath)")
+ 
+         // Link external drives before the server lists dosdevices.
+-        ExternalDrives.shared.mountAll()
++        if !PalIOSBuild.singleGame { ExternalDrives.shared.mountAll() }
+         let result = wineserver_start(winePrefixPath)
+         if result == 0 {
+             logStore.log("Wineserver thread launched successfully", level: .success)
+@@ -4228,7 +4300,10 @@ final class TouchControlsModel: ObservableObject {
+ /// lands on the hosting root view means empty space, and empty space belongs to
+ /// the game underneath — mouse-look must keep working between the buttons.
+ final class ControlsWindow: UIWindow {
++    static var settingsVisible = false
++
+     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
++        if Self.settingsVisible { return super.hitTest(point, with: event) }
+         let m = TouchControlsModel.shared
+         // Edit mode owns the whole screen: drags and the scale pinch must not
+         // leak through and swing the camera while you are arranging buttons.
+@@ -4265,7 +4340,14 @@ final class ControlsWindow: UIWindow {
+ enum TouchControlsHost {
+     private static var window: ControlsWindow?
+ 
++    static func setHidden(_ hidden: Bool) {
++        guard let window else { return }
++        if !hidden { attach() }
++        window.isHidden = hidden
++    }
++
+     static func attach() {
++        let wasMissing = window == nil
+         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive })
+                         ?? scenes.first else { return }
+@@ -4286,9 +4368,20 @@ enum TouchControlsHost {
+             PointerLock.register(host)
+             window = w
+         }
+-        window?.frame = scene.coordinateSpace.bounds
++        let appWindow = scene.windows.first(where: { $0.isKeyWindow })
++        let targetFrame = appWindow?.frame ?? scene.coordinateSpace.bounds
++        if window?.frame != targetFrame { window?.frame = targetFrame }
++        if let overlay = window, let root = overlay.rootViewController?.view {
++            root.frame = overlay.bounds
++            root.autoresizingMask = [.flexibleWidth, .flexibleHeight]
++            root.setNeedsLayout()
++            root.layoutIfNeeded()
++        }
+         fputs("[controls] ml644 overlay attached frame=\(window?.frame ?? .zero) " +
++              "root=\(window?.rootViewController?.view.bounds ?? .zero) " +
++              "app=\(appWindow?.frame ?? .zero) scene=\(scene.coordinateSpace.bounds) " +
+               "controls=\(TouchControlsModel.shared.controls.count)\n", stderr)
++        if wasMissing { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { attach() } }
+     }
+ }
+ 
+@@ -4332,7 +4425,7 @@ struct TouchControlsOverlay: View {
+             .contentShape(Rectangle())
+             .gesture(scalePinch, including: m.editing ? .all : .subviews)
+             .onAppear { applyDefaultLayout(geo); configureGamepad(landscape: landscape) }
+-            .onChange(of: geo.size) { _, _ in applyDefaultLayout(geo); configureGamepad(landscape: landscape) }
++            .onChange(of: geo.size) { _, _ in TouchControlsHost.attach(); applyDefaultLayout(geo); configureGamepad(landscape: landscape) }
+             .onChange(of: m.controls) { _, _ in configureGamepad(landscape: landscape) }
+             .onChange(of: m.visible) { _, _ in configureGamepad(landscape: landscape) }
+             .onChange(of: zones.padZoneIDs) { _, _ in configureGamepad(landscape: landscape) }
+diff --git a/app/Madeira/GestureZones.swift b/app/Madeira/GestureZones.swift
+index 17e722b..b297e37 100644
+--- a/app/Madeira/GestureZones.swift
++++ b/app/Madeira/GestureZones.swift
+@@ -21,7 +21,7 @@ import UIKit
+ 
+ final class GestureZonesModel: ObservableObject {
+     static let shared = GestureZonesModel()
+-    static let enabled = GamepadInput.flag("MADEIRA_GESTURE_ZONES")
++    static let enabled = PalIOSBuild.singleGame || GamepadInput.flag("MADEIRA_GESTURE_ZONES")
+ 
+     /// Saved once edits pause: a drag changes the zones every frame, and a file
+     /// write per frame made moving a box lag.
+@@ -55,6 +55,12 @@ final class GestureZonesModel: ObservableObject {
+         try? d.write(to: Self.url, options: .atomic)
+     }
+ 
++    func saveImmediately() {
++        saveWork?.cancel()
++        saveWork = nil
++        save()
++    }
++
+     func index(of id: UUID?) -> Int? { id.flatMap { id in zones.firstIndex { $0.id == id } } }
+     func contains(_ p: CGPoint, in bounds: CGRect) -> Bool {
+         Self.enabled && zones.contains { $0.contains(p, in: bounds.size) }
+@@ -180,7 +186,10 @@ final class GestureZoneView: UIView {
+ 
+     private func moveStick(_ f: inout Finger, _ p: CGPoint) {
+         let radius = 70 / max(0.25, zone.sensitivity)
+-        let x = Double(p.x - f.origin.x) / radius, y = Double(f.origin.y - p.y) / radius
++        let xDirection = zone.invertX == true ? -1.0 : 1.0
++        let yDirection = zone.invertY == true ? -1.0 : 1.0
++        let x = Double(p.x - f.origin.x) / radius * xDirection
++        let y = Double(f.origin.y - p.y) / radius * yDirection
+         if let name = zone.stick.padName {
+             GamepadInput.shared.touch(owner: f.owner, control: zone.id,
+                                       value: TouchPadAction.sample(name, x: x, y: y))
+@@ -403,6 +412,8 @@ struct GestureZonePanel: View {
+             switch zone.kind {
+             case .stick:
+                 row("Output", menu(binding(\.stick), Self.stickChoices))
++                Toggle("反转 X", isOn: boolBinding(\.invertX))
++                Toggle("反转 Y", isOn: boolBinding(\.invertY))
+             case .look:
+                 EmptyView()
+             case .swipe:
+@@ -468,6 +479,11 @@ struct GestureZonePanel: View {
+         Binding(get: { zone.swipe[d] ?? .none },
+                 set: { v in if let i { z.zones[i].swipe[d] = v } })
+     }
++
++    private func boolBinding(_ path: WritableKeyPath<GestureZone, Bool?>) -> Binding<Bool> {
++        Binding(get: { zone[keyPath: path] == true },
++                set: { v in if let i { z.zones[i][keyPath: path] = v } })
++    }
+ }
+ 
+ // MARK: - Layering
+diff --git a/app/Madeira/Info.plist b/app/Madeira/Info.plist
+index 15c078a..af3ffcd 100644
+--- a/app/Madeira/Info.plist
++++ b/app/Madeira/Info.plist
+@@ -2,36 +2,12 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
+-	<key>BGTaskSchedulerPermittedIdentifiers</key>
+-	<array>
+-		<string>$(PRODUCT_BUNDLE_IDENTIFIER).download.*</string>
+-		<string>$(PRODUCT_BUNDLE_IDENTIFIER).pairing.*</string>
+-	</array>
+-	<key>UIBackgroundModes</key>
+-	<array>
+-		<string>audio</string>
+-	</array>
+ 	<key>CADisableMinimumFrameDurationOnPhone</key>
+ 	<true/>
+ 	<key>CFBundleDevelopmentRegion</key>
+ 	<string>en</string>
+ 	<key>CFBundleDisplayName</key>
+-	<string>Madeira</string>
+-	<key>CFBundleDocumentTypes</key>
+-	<array>
+-		<dict>
+-			<key>CFBundleTypeName</key>
+-			<string>Madeira game setup</string>
+-			<key>CFBundleTypeRole</key>
+-			<string>Viewer</string>
+-			<key>LSHandlerRank</key>
+-			<string>Owner</string>
+-			<key>LSItemContentTypes</key>
+-			<array>
+-				<string>app.madeira.setup</string>
+-			</array>
+-		</dict>
+-	</array>
++	<string>Pal3</string>
+ 	<key>CFBundleExecutable</key>
+ 	<string>$(EXECUTABLE_NAME)</string>
+ 	<key>CFBundleIdentifier</key>
+@@ -39,7 +15,7 @@
+ 	<key>CFBundleInfoDictionaryVersion</key>
+ 	<string>6.0</string>
+ 	<key>CFBundleName</key>
+-	<string>$(PRODUCT_NAME)</string>
++	<string>Pal3</string>
+ 	<key>CFBundlePackageType</key>
+ 	<string>APPL</string>
+ 	<key>CFBundleShortVersionString</key>
+@@ -71,8 +47,6 @@
+ 	</array>
+ 	<key>LSRequiresIPhoneOS</key>
+ 	<true/>
+-	<key>LSSupportsOpeningDocumentsInPlace</key>
+-	<true/>
+ 	<key>MadeiraSigningAccountVersion</key>
+ 	<integer>1</integer>
+ 	<key>NSBonjourServices</key>
+@@ -80,27 +54,7 @@
+ 		<string>_remotepairing-pairable-host._tcp</string>
+ 	</array>
+ 	<key>NSLocalNetworkUsageDescription</key>
+-	<string>Madeira uses the local network to pair with this device for JIT, without a computer, and to download Steam games from a PC on this network.</string>
+-	<key>UTExportedTypeDeclarations</key>
+-	<array>
+-		<dict>
+-			<key>UTTypeConformsTo</key>
+-			<array>
+-				<string>public.json</string>
+-			</array>
+-			<key>UTTypeDescription</key>
+-			<string>Madeira game setup</string>
+-			<key>UTTypeIdentifier</key>
+-			<string>app.madeira.setup</string>
+-			<key>UTTypeTagSpecification</key>
+-			<dict>
+-				<key>public.filename-extension</key>
+-				<array>
+-					<string>madeirasetup</string>
+-				</array>
+-			</dict>
+-		</dict>
+-	</array>
++	<string>PAL3 需要访问本地网络，以便在此设备上完成 JIT 配对。</string>
+ 	<key>UIApplicationSupportsIndirectInputEvents</key>
+ 	<true/>
+ 	<key>UIFileSharingEnabled</key>
+@@ -117,5 +71,13 @@
+ 		<string>UIInterfaceOrientationLandscapeLeft</string>
+ 		<string>UIInterfaceOrientationLandscapeRight</string>
+ 	</array>
++	<key>UISupportedInterfaceOrientations~ipad</key>
++	<array>
++		<string>UIInterfaceOrientationPortrait</string>
++		<string>UIInterfaceOrientationLandscapeLeft</string>
++		<string>UIInterfaceOrientationLandscapeRight</string>
++	</array>
++	<key>UIRequiresFullScreen</key>
++	<true/>
+ </dict>
+ </plist>
+diff --git a/app/Madeira/JITBuiltInHost.swift b/app/Madeira/JITBuiltInHost.swift
+index 51bf93a..b1f297c 100644
+--- a/app/Madeira/JITBuiltInHost.swift
++++ b/app/Madeira/JITBuiltInHost.swift
+@@ -44,6 +44,12 @@ enum MadeiraBuiltInJIT {
+     /// Requests that have started and not finished, kept alive until they do.
+     private static var running: [HelperRequest] = []
+ 
++    static let liveContainerOptInKey = "madeiraTryBuiltInJITInLiveContainer"
++    static var isInsideLiveContainer: Bool { getenv("LC_HOME_PATH") != nil }
++    static var liveContainerCompatibilityEnabled: Bool {
++        isInsideLiveContainer && UserDefaults.standard.bool(forKey: liveContainerOptInKey)
++    }
++
+     static var unavailableReason: String? {
+ #if targetEnvironment(simulator)
+         return "Built-in JIT is available only on a physical device."
+@@ -51,8 +57,8 @@ enum MadeiraBuiltInJIT {
+         guard #available(iOS 26.0, *) else {
+             return "Built-in JIT requires iOS 26 or later."
+         }
+-        if getenv("LC_HOME_PATH") != nil {
+-            return "Built-in JIT is unavailable inside LiveContainer. Choose StikDebug instead."
++        if isInsideLiveContainer && !liveContainerCompatibilityEnabled {
++            return "Built-in JIT inside LiveContainer is experimental. In LiveContainer, enable Helper Process Support for PAL3 and reinstall PAL3, then turn on the LiveContainer compatibility switch in PAL. Choose Built-in StikJIT as the JIT method."
+         }
+         return nil
+ #endif
+diff --git a/app/Madeira/JITSetup.swift b/app/Madeira/JITSetup.swift
+index 9d6179b..433dcd8 100644
+--- a/app/Madeira/JITSetup.swift
++++ b/app/Madeira/JITSetup.swift
+@@ -585,6 +585,7 @@ struct JITSetupView: View {
+     @ObservedObject private var coordinator = JITCoordinator.shared
+     @ObservedObject private var pairing = OnDevicePairing.shared
+     @State private var importing = false
++    @AppStorage("madeiraTryBuiltInJITInLiveContainer") private var tryBuiltInJITInLiveContainer = false
+     @Environment(\.dismiss) private var dismiss
+ 
+     private var pairingLabel: String {
+@@ -618,6 +619,14 @@ struct JITSetupView: View {
+                     Text("Automatic uses StikDebug when it is installed. Madeira does not silently change methods after a failure.")
+                 }
+ 
++                if MadeiraBuiltInJIT.isInsideLiveContainer {
++                    Section {
++                        Toggle("Allow built-in JIT in LiveContainer", isOn: $tryBuiltInJITInLiveContainer)
++                    } footer: {
++                        Text("Experimental. Use LiveContainer 3.8.13 or later, enable Helper Process Support for PAL3 in its per-app settings, then reinstall PAL3. Launch PAL3 full screen and choose Built-in StikJIT under JIT method; Automatic may use StikDebug instead. Compatibility varies by app and version.")
++                    }
++                }
++
+                 if coordinator.method != .stikDebug {
+                     Section {
+                         LabeledContent("Pairing", value: pairingLabel)
+diff --git a/app/Madeira/Library.swift b/app/Madeira/Library.swift
+index 35cb4f1..817eb53 100644
+--- a/app/Madeira/Library.swift
++++ b/app/Madeira/Library.swift
+@@ -5569,6 +5569,7 @@ struct LibraryFloatingItem: View {
+ /// the menu button, the performance overlay, live logs and the in-game menu.
+ /// It lives in TouchControlsOverlay's window, which is above the game surface.
+ struct LibraryHUD: View {
++    @State private var showMadeiraSettings = false
+     /// Top offset for the overlays pinned to the top edge. This HUD ignores the
+     /// safe area, and with the game view in portrait its reported top inset can
+     /// be zero while the status bar is showing; the larger of the reported inset
+@@ -5580,6 +5581,7 @@ struct LibraryHUD: View {
+     }
+     @ObservedObject private var model = LibraryModel.shared
+     @ObservedObject private var controls = TouchControlsModel.shared
++    @ObservedObject private var gamepadMod = PalGamepadModController.shared
+     @AppStorage(TouchControlStyle.key) private var controlStyle = "glass"
+     /// A Madeira Dock start: its status, failure and Show desktop (DockStartScreen).
+     @ObservedObject private var dockStart = DockStartScreen.shared
+@@ -5663,12 +5665,16 @@ struct LibraryHUD: View {
+             }
+             .preferredColorScheme(.dark)
+         }.ignoresSafeArea()
++        .sheet(isPresented: $showMadeiraSettings, onDismiss: { ControlsWindow.settingsVisible = false }) {
++            if let entry = model.activeEntry { PalIOSGameSettingsSheet(entry: entry) }
++        }
+         .onAppear { model.saveCurrentProfile() }
+         .onChange(of: model.menu) { _, open in
+             LibraryController.shared.configure(enabled: model.enabled, ownsInput: open)
+             if !open { bindsPage = false; assistPage = false }
+             if !open { model.saveCurrentProfile() }
+             if open { eco = madeira_get_eco() != 0; fenceMode = FPSOverlayFenceMode.current }
++            if open && PalIOSBuild.singleGame { gamepadMod.refresh() }
+         }
+         .onReceive(LibraryController.shared.commands) { command in
+             if command == "menu" { if model.menu { model.menu = false } else { model.showMenu() } }
+@@ -5940,7 +5946,60 @@ struct LibraryHUD: View {
+         }
+     }
+ 
+-    private var menu: some View {
++    @ViewBuilder private var menu: some View {
++        if PalIOSBuild.singleGame {
++            singleGameMenu
++        } else {
++            genericSessionMenu
++        }
++    }
++
++    private var singleGameMenu: some View {
++        VStack(spacing: 18) {
++            HStack {
++                Label("游戏", systemImage: "gamecontroller.fill").font(.title2.bold())
++                Spacer()
++                Button("继续游戏") { model.menu = false }.buttonStyle(.borderedProminent)
++            }
++            Toggle("触屏控制", isOn: $controls.visible)
++            if controls.visible && ControlPresetsModel.enabled {
++                ControlLayoutMenu(style: .row) { openedEditor in
++                    model.saveCurrentProfile()
++                    if openedEditor { model.menu = false }
++                }
++            }
++            Button("键盘", systemImage: "keyboard") { model.menu = false; LibraryKeyboard.show() }
++            Button("编辑触控布局", systemImage: "slider.horizontal.3") {
++                controls.visible = true
++                controls.editing = true
++                model.menu = false
++            }
++            if gamepadMod.installed {
++                if gamepadMod.loadedInCurrentSession {
++                    Button("手柄模组设置", systemImage: "gamecontroller") {
++                        model.menu = false
++                        gamepadMod.openInGameModSettings()
++                    }
++                } else {
++                    Button("手柄模组设置（重启游戏后可用）", systemImage: "gamecontroller") {}
++                        .disabled(true)
++                }
++            }
++            Button("PAL3 游戏设置", systemImage: "gearshape") {
++                ControlsWindow.settingsVisible = true
++                showMadeiraSettings = true
++                model.menu = false
++            }
++            Spacer(minLength: 8)
++            Button(role: .destructive) { model.requestQuit() } label: {
++                Label("退出游戏", systemImage: "stop.circle").foregroundStyle(.red)
++            }.tint(.red)
++        }
++        .padding(24)
++        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++    }
++
++    private var genericSessionMenu: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 18) {
+                 HStack { Label("Session", systemImage: "gamecontroller.fill").font(.title2.bold()); Spacer(); Button("Done") { model.menu = false }.buttonStyle(.bordered) }
+diff --git a/app/Madeira/MadeiraApp.swift b/app/Madeira/MadeiraApp.swift
+index 1043715..2b52eed 100644
+--- a/app/Madeira/MadeiraApp.swift
++++ b/app/Madeira/MadeiraApp.swift
+@@ -3,7 +3,10 @@ import SwiftUI
+ 
+ @main
+ struct MadeiraApp: App {
++    @UIApplicationDelegateAdaptor(PalIOSApplicationDelegate.self) private var palIOSApplicationDelegate
++
+     init() {
++        PalIOSBuild.configureDefaults()
+         // Opt-in iPhone pointer experiments (PhonePointer.m): before any scene exists.
+         madeira_phone_pointer_setup()
+         // madeira-bcd: the Metal Performance HUD's performance insights (the
+@@ -23,9 +26,9 @@ struct MadeiraApp: App {
+         // Use one profile before Wine or Steam Cloud reads the prefix.
+         ProfileUnification.run()
+         // Games and downloads keep going when Madeira leaves the screen (BackgroundRun.swift).
+-        BackgroundRun.shared.start()
++        if !PalIOSBuild.singleGame { BackgroundRun.shared.start() }
+         // Read the cached library before the first grid page is built.
+-        if LibraryGridArm.enabled, SteamOwnedLibrary.enabled { SteamOwnedLibrary.shared.start() }
++        if !PalIOSBuild.singleGame, LibraryGridArm.enabled, SteamOwnedLibrary.enabled { SteamOwnedLibrary.shared.start() }
+     }
+ 
+     var body: some Scene {
+@@ -34,18 +37,26 @@ struct MadeiraApp: App {
+                 .background(InteractionFrameRateInstaller())   // touch frame-rate request (New library grid)
+                 .modifier(ClaimGamepadEvents())
+                 .onAppear {
+-                    ExternalDrives.shared.mountAll()
+                     GamepadInput.shared.start()
+                     HardwareInput.shared.start()
+-                    JITNetworkShortcut.shared.restoreLeftover()   // also starts its network path monitor
+-                    WineGeckoModel.shared.installAutomatically()  // on Wi-Fi, so Wine never asks (WineGecko.swift)
+-                    AchievementWatcher.shared.start()             // unlock banners from Steam's stats files (SteamAchievements.swift)
+-                    ClaudeHelp.install()                          // the fixes guide beside madeira-log.txt (ClaudeHelp.swift)
++                    if !PalIOSBuild.singleGame {
++                        ExternalDrives.shared.mountAll()
++                        JITNetworkShortcut.shared.restoreLeftover()   // also starts its network path monitor
++                        WineGeckoModel.shared.installAutomatically()  // on Wi-Fi, so Wine never asks (WineGecko.swift)
++                        AchievementWatcher.shared.start()             // unlock banners from Steam's stats files (SteamAchievements.swift)
++                        ClaudeHelp.install()                          // the fixes guide beside madeira-log.txt (ClaudeHelp.swift)
++                    } else {
++                        JITNetworkShortcut.shared.restoreLeftover()
++                    }
+                 }
+                 // madeira://jit-network/... (the Madeira JIT shortcut returning, JITNetwork.swift),
+                 // else a shared game setup (a .madeirasetup file or madeira://setup?d=..., GameSetupShare.swift),
+                 // else madeira://play?exe=... (Home Screen shortcuts, SavesAndShortcuts.swift).
+                 .onOpenURL { url in
++                    if PalIOSBuild.singleGame {
++                        _ = JITNetworkShortcut.shared.handle(url)
++                        return
++                    }
+                     if JITNetworkShortcut.shared.handle(url) || GameSetupInbox.shared.handle(url) { return }
+                     ShortcutRouter.shared.handle(url)
+                 }
+diff --git a/app/Madeira/PalIOSSingleGame.swift b/app/Madeira/PalIOSSingleGame.swift
+new file mode 100644
+index 0000000..8bab16e
+--- /dev/null
++++ b/app/Madeira/PalIOSSingleGame.swift
+@@ -0,0 +1,1262 @@
++import CryptoKit
++import Combine
++import Darwin
++import Foundation
++import SwiftUI
++import UIKit
++
++enum PalIOSBuild {
++    static let singleGame = true
++    static let bundleIdentifier = "local.pal3-2-ios.pal3"
++    static let gameFolder = "PAL3"
++    static let gameExecutable = "PAL3/PAL3.exe"
++    static let title = "仙剑奇侠传3"
++    static let displayModeKey = "PalIOS.PAL3.DisplayMode"
++
++    @MainActor static func chooseDisplayMode(_ raw: String) {
++        guard let mode = DisplayMode(rawValue: raw) else { return }
++        UserDefaults.standard.set(mode.rawValue, forKey: displayModeKey)
++        LibraryModel.shared.displayMode = mode
++        LibraryModel.shared.saveCurrentProfile()
++    }
++
++    static func configureDefaults() {
++        UserDefaults.standard.set("new", forKey: FrontendChoice.key)
++        setenv("MADEIRA_ONBOARDING", "0", 1)
++        setenv("MADEIRA_DOCK", "0", 1)
++        setenv("MADEIRA_STEAM_SIGNIN", "0", 1)
++        setenv("MADEIRA_PAD_EARLY_SLOT", "1", 1)
++        ensureEarlyTouchSlotInGlobalConfig()
++    }
++
++    private static func ensureEarlyTouchSlotInGlobalConfig() {
++        guard let url = MadeiraConfig.url else { return }
++        let key = "env.MADEIRA_PAD_EARLY_SLOT"
++        let old = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
++        let lines = old.components(separatedBy: .newlines)
++        if lines.contains(where: { line in
++            let trimmed = line.trimmingCharacters(in: .whitespaces)
++            guard let equals = trimmed.firstIndex(of: "=") else { return false }
++            return trimmed[..<equals].trimmingCharacters(in: .whitespaces) == key
++                && trimmed[trimmed.index(after: equals)...].trimmingCharacters(in: .whitespaces) == "1"
++        }) { return }
++        let kept = lines.filter { line in
++            let trimmed = line.trimmingCharacters(in: .whitespaces)
++            guard let equals = trimmed.firstIndex(of: "=") else { return true }
++            return trimmed[..<equals].trimmingCharacters(in: .whitespaces) != key
++        }
++        let next = (kept.joined(separator: "\n").trimmingCharacters(in: .newlines) + "\n\(key) = 1\n")
++        do {
++            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
++            try next.write(to: url, atomically: true, encoding: .utf8)
++        } catch {
++            LogStore.shared.log("[pal-ios] could not persist the validated touch-controller setting: \(error.localizedDescription)", level: .error)
++        }
++    }
++
++    static func logStartup(installed: Bool) {
++        let entitlements = EntitlementStatus.check()
++        let memory = PalRuntimeMemory.read()
++        let jit = StikJITHelper.ready
++        let limit = memory.effectiveLimitMB.map(String.init) ?? "unknown"
++        LogStore.shared.log("[pal-ios] startup bundle=\(Bundle.main.bundleIdentifier ?? "unknown") "
++            + "jit-ready=\(jit ? 1 : 0) increased-memory=\(entitlements.increasedMemory ? 1 : 0) "
++            + "extended-va=\(entitlements.extendedVA ? 1 : 0) "
++            + "footprint-mb=\(memory.footprintMB.map(String.init) ?? "unknown") "
++            + "available-mb=\(memory.availableMB) effective-limit-mb=\(limit) game-installed=\(installed ? 1 : 0)")
++    }
++
++    @MainActor static func makeLibraryEntry() -> LibraryEntry {
++        let id = UUID(uuidString: "69B08E92-9D5D-42B8-A84F-293A03F0ED25")!
++        let existing = LibraryModel.shared.entries.first { $0.id == id }
++        var entry = existing ?? LibraryEntry(title: title, relativePath: gameExecutable, bits: 32)
++        entry.id = id
++        entry.title = title
++        entry.relativePath = gameExecutable
++        entry.bits = 32
++        if existing == nil {
++            entry.touchControls = true
++            entry.resolution = "1416x656"
++            entry.display = UserDefaults.standard.string(forKey: displayModeKey) ?? DisplayMode.fit.rawValue
++            entry.controllerMode = nil // PAL3's own XInput support, as in the working Madeira profile.
++            entry.controlLayout = ControlPresetLayout.pal3MobileDualCameraID
++            entry.fpsMode = 1
++            if let optimized = ControlPresetStore.builtIns.first(where: { $0.id == ControlPresetLayout.pal3MobileDualCameraID }) {
++                let screen = ControlPresetsModel.currentScreen()
++                entry.controls = ControlPresetStore.layout(of: optimized, screen: screen)
++                entry.zones = ControlPresetStore.zones(of: optimized)
++            }
++        } else if entry.display == nil {
++            entry.display = DisplayMode.fit.rawValue
++        }
++        ensurePAL3RuntimeProfile(for: entry)
++        PalGamepadModController.shared.noteSessionLaunch()
++        return entry
++    }
++
++    private static func ensurePAL3RuntimeProfile(for entry: LibraryEntry) {
++        let profile = GameProfile(windowsPath: entry.windowsPath)
++        let values = [
++            "env.LC_ALL": "en_US.UTF-8",
++            // TouchMouseGate's automatic mode suppresses direct screen taps
++            // while the Xbox overlay is active. PAL3's menu is mouse-driven;
++            // this game-only override keeps its UI tappable without disabling
++            // the virtual XInput controller.
++            "env.MADEIRA_TOUCH_MOUSE": "1",
++        ]
++        let original = profile.text
++        let current = GameProfile.parse(original)
++        if values.allSatisfy({ current[$0.key] == $0.value }) { return }
++
++        // Keep PAL3's two validated input/locale overrides scoped to its own
++        // GameProfile and retain every unrelated profile line.
++        var written = Set<String>()
++        var retained = original.components(separatedBy: .newlines).compactMap { raw -> String? in
++            let line = raw.trimmingCharacters(in: .whitespaces)
++            guard !line.isEmpty, !line.hasPrefix("#"), let equals = line.firstIndex(of: "=") else { return raw }
++            let key = String(line[..<equals].trimmingCharacters(in: .whitespaces))
++            guard let value = values[key] else { return raw }
++            guard written.insert(key).inserted else { return nil }
++            return "\(key) = \(value)"
++        }
++        for key in values.keys.sorted() where !written.contains(key) {
++            retained.append("\(key) = \(values[key]!)")
++        }
++        profile.text = retained.joined(separator: "\n").trimmingCharacters(in: .newlines)
++    }
++}
++
++@MainActor
++final class PalGamepadModController: ObservableObject {
++    static let shared = PalGamepadModController()
++
++    @Published private(set) var installed = false
++    @Published private(set) var enabled = false
++    @Published private(set) var loadedInCurrentSession = false
++    @Published private(set) var lastError: String?
++
++    private var sendingSettingsKey = false
++
++    private init() { refresh() }
++
++    private static func pluginsDirectory() -> URL {
++        LibraryModel.drive.appendingPathComponent("\(PalIOSBuild.gameFolder)/plugins", isDirectory: true)
++    }
++
++    private static func locateFiles() -> (active: URL?, disabled: URL?) {
++        let dir = pluginsDirectory()
++        guard let entries = try? FileManager.default.contentsOfDirectory(
++            at: dir,
++            includingPropertiesForKeys: [.isRegularFileKey],
++            options: [.skipsHiddenFiles]
++        ) else {
++            return (nil, nil)
++        }
++        var active: URL?
++        var disabled: URL?
++        for entry in entries {
++            guard (try? entry.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
++            let name = entry.lastPathComponent.lowercased()
++            if name == "pal3gamepad.dll" {
++                active = entry
++            } else if name == "pal3gamepad.dll.disabled" {
++                disabled = entry
++            }
++        }
++        return (active, disabled)
++    }
++
++    func refresh() {
++        let files = Self.locateFiles()
++        installed = files.active != nil || files.disabled != nil
++        enabled = files.active != nil
++    }
++
++    func noteSessionLaunch() {
++        refresh()
++        loadedInCurrentSession = enabled
++        LogStore.shared.log("[pal-ios-gamepad] session launch installed=\(installed ? 1 : 0) enabled=\(enabled ? 1 : 0)")
++    }
++
++    func setEnabled(_ wantEnabled: Bool) {
++        lastError = nil
++        let manager = FileManager.default
++        let files = Self.locateFiles()
++        do {
++            if wantEnabled {
++                if let active = files.active {
++                    if let disabled = files.disabled, disabled.path != active.path {
++                        try? manager.removeItem(at: disabled)
++                    }
++                } else if let disabled = files.disabled {
++                    let target = disabled.deletingLastPathComponent().appendingPathComponent("PAL3Gamepad.dll")
++                    try manager.moveItem(at: disabled, to: target)
++                }
++            } else {
++                if let disabled = files.disabled {
++                    if let active = files.active, active.path != disabled.path {
++                        try? manager.removeItem(at: active)
++                    }
++                } else if let active = files.active {
++                    let target = active.deletingLastPathComponent().appendingPathComponent("PAL3Gamepad.dll.disabled")
++                    try manager.moveItem(at: active, to: target)
++                }
++            }
++            refresh()
++            LogStore.shared.log("[pal-ios-gamepad] setEnabled=\(wantEnabled ? 1 : 0) installed=\(installed ? 1 : 0) enabled=\(enabled ? 1 : 0)")
++        } catch {
++            lastError = error.localizedDescription
++            refresh()
++            LogStore.shared.log("[pal-ios-gamepad] setEnabled=\(wantEnabled ? 1 : 0) failed: \(error.localizedDescription)", level: .error)
++        }
++    }
++
++    var enabledBinding: Binding<Bool> {
++        Binding(get: { self.enabled }, set: { self.setEnabled($0) })
++    }
++
++    func openInGameModSettings() {
++        guard !sendingSettingsKey else { return }
++        sendingSettingsKey = true
++        LogStore.shared.log("[pal-ios-gamepad] openInGameModSettings sending VK_OEM_3")
++        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
++            winios_post_key(0xC0, 1)
++            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
++                winios_post_key(0xC0, 0)
++                self?.sendingSettingsKey = false
++            }
++        }
++    }
++}
++
++@MainActor
++enum PalIOSSettingsActions {
++    static var startDock: (DockGame, Bool) -> Void = { _, _ in }
++}
++
++struct PalIOSMadeiraSettingsSheet: View {
++    let startDock: (DockGame, Bool) -> Void
++    @Environment(\.dismiss) private var dismiss
++    @ObservedObject private var jitCoordinator = JITCoordinator.shared
++    @ObservedObject private var library = LibraryModel.shared
++
++    var body: some View {
++        NavigationStack {
++            SettingsPagesList(startDock: startDock)
++                .navigationTitle("Madeira 设置")
++                .navigationBarTitleDisplayMode(.inline)
++                .toolbar {
++                    ToolbarItem(placement: .confirmationAction) {
++                        Button("完成") { dismiss() }
++                    }
++                }
++        }
++        .sheet(isPresented: Binding(
++            get: { jitCoordinator.showSetup && library.current != nil },
++            set: { if !$0 { jitCoordinator.showSetup = false } }
++        )) { JITSetupView() }
++    }
++}
++
++/// PAL3's session settings. These are game-scoped LibraryModel fields and
++/// GameProfile keys; global Madeira settings remain in PalIOSMadeiraSettingsSheet.
++struct PalIOSGameSettingsSheet: View {
++    let entry: LibraryEntry
++    @Environment(\.dismiss) private var dismiss
++    @ObservedObject private var model = LibraryModel.shared
++    @ObservedObject private var controls = TouchControlsModel.shared
++    @ObservedObject private var gamepadMod = PalGamepadModController.shared
++    @State private var resolution: String
++    @State private var profileText: String
++    @State private var didCommit = false
++
++    private let audioGainKey = "env.MADEIRA_AUDIO_GAIN"
++    private let audioDownmixKey = "env.MADEIRA_AUDIO_DOWNMIX"
++    private let audioLeadKey = "env.MADEIRA_AUDIO_LEAD_MS"
++
++    init(entry: LibraryEntry) {
++        self.entry = entry
++        _resolution = State(initialValue: entry.resolution)
++        _profileText = State(initialValue: GameProfile(windowsPath: entry.windowsPath).text)
++    }
++
++    private var configValues: [String: String] { GameProfile.parse(profileText) }
++
++    private var audioGain: Binding<Double> {
++        Binding(get: {
++            min(max(Double(configValues[audioGainKey] ?? "100") ?? 100, 10), 200)
++        }, set: { value in
++            let amount = Int(value.rounded())
++            setGameConfig(audioGainKey, value: amount == 100 ? nil : String(amount))
++        })
++    }
++
++    private var audioDownmix: Binding<Bool> {
++        Binding(get: { configValues[audioDownmixKey] != "0" }, set: { enabled in
++            setGameConfig(audioDownmixKey, value: enabled ? nil : "0")
++        })
++    }
++
++    private var audioLead: Binding<String> {
++        Binding(get: { configValues[audioLeadKey] ?? "" }, set: { value in
++            setGameConfig(audioLeadKey, value: value.isEmpty ? nil : value)
++        })
++    }
++
++    var body: some View {
++        NavigationStack {
++            Form {
++                Section("显示") {
++                    Picker("分辨率", selection: $resolution) {
++                        ForEach(ResolutionChoices.groups(), id: \.title) { group in
++                            Section(group.title) {
++                                ForEach(group.choices, id: \.value) { choice in
++                                    Text(choice.label).tag(choice.value)
++                                }
++                            }
++                        }
++                        if !ResolutionChoices.groups().contains(where: { $0.choices.contains(where: { $0.value == resolution }) }) {
++                            Text("当前值（\(resolution)）").tag(resolution)
++                        }
++                    }
++                    Picker("画面比例与缩放", selection: Binding(get: { model.displayMode }, set: { model.displayMode = $0 })) {
++                        ForEach(DisplayMode.allCases, id: \.self) { Text($0.label).tag($0) }
++                    }
++                    FPSChoice(mode: Binding(get: { model.fpsMode }, set: { model.setFPS($0) }))
++                    Text("画面比例和帧率立即生效；分辨率在下次启动时生效。")
++                        .font(.caption).foregroundStyle(.secondary)
++                }
++
++                Section("原生手柄模组") {
++                    if gamepadMod.installed {
++                        Toggle("启用原生手柄模组", isOn: gamepadMod.enabledBinding)
++                        if let error = gamepadMod.lastError {
++                            Text(error)
++                                .font(.caption)
++                                .foregroundStyle(.red)
++                        }
++                        Text(gamepadMod.loadedInCurrentSession
++                             ? "当前会话已加载手柄模组。开关状态更改将在下次重启游戏后生效；若在 3D 地图中遇到视角控制冲突，可关闭此开关并重启游戏。"
++                             : "当前会话未加载手柄模组。开关状态更改将在下次重启游戏后生效；若在 3D 地图中遇到视角控制冲突，可关闭此开关并重启游戏。")
++                            .font(.caption).foregroundStyle(.secondary)
++                    } else {
++                        Text("未安装")
++                            .foregroundStyle(.secondary)
++                    }
++                }
++
++                Section("触控布局") {
++                    ControlLayoutMenu(style: .row) { openedEditor in
++                        model.saveCurrentProfile()
++                        if openedEditor { dismiss() }
++                    }
++                    Text("PAL3 使用优化触控布局。优化布局左上区域是 X、Y 均反向的 RS，向左滑会让镜头右转；左下显示的 LS 摇杆控制移动，右侧区域使用正常方向的 RS 控制镜头。按键映射：B 确认、A 取消、Y 地图、X 菜单；LB/RB 切分类，LT/RT 切子分类；View 切换角色，Menu 对应游戏 Start。菜单请直接点按屏幕，中央区域保留直接触控。")
++                        .font(.caption).foregroundStyle(.secondary)
++                }
++
++                Section("触控与键鼠") {
++                    Toggle("触屏控制", isOn: $controls.visible)
++                    if GamepadInput.keyboardMouseAvailable {
++                        ControllerModeChoice(mode: Binding(get: { model.controllerMode }, set: {
++                            model.controllerMode = $0
++                            model.saveCurrentProfile()
++                        }))
++                        if model.controllerMode == "keys" {
++                            NavigationLink("控制器键位与鼠标速度") {
++                                Form {
++                                    ControllerBindsPage(
++                                        binds: Binding(get: { model.controllerBinds.isEmpty ? nil : model.controllerBinds }, set: {
++                                            model.controllerBinds = $0 ?? [:]
++                                            model.saveCurrentProfile()
++                                        }),
++                                        mouseVertical: Binding(get: { model.padMouseVertical == 1 ? nil : model.padMouseVertical }, set: {
++                                            model.padMouseVertical = $0 ?? 1
++                                            model.saveCurrentProfile()
++                                        }),
++                                        controls: controls.controls)
++                                }
++                                .navigationTitle("控制器键位")
++                                .toolbar {
++                                    ToolbarItem(placement: .confirmationAction) {
++                                        Button("重置") {
++                                            model.controllerBinds = [:]
++                                            model.padMouseVertical = 1
++                                            model.saveCurrentProfile()
++                                        }
++                                        .disabled(model.controllerBinds.isEmpty && model.padMouseVertical == 1)
++                                    }
++                                }
++                            }
++                        } else if model.controllerMode == "dinput" {
++                            Text("XInput 与 DirectInput 会在下次启动时启用。")
++                                .font(.caption).foregroundStyle(.secondary)
++                        }
++                    } else {
++                        Text("当前全局 XInput 设置关闭了键鼠映射。")
++                            .font(.caption).foregroundStyle(.secondary)
++                    }
++                    LabeledContent("控制透明度") {
++                        Slider(value: $model.opacity, in: 0.15...1)
++                    }
++                    LabeledContent("控制大小") {
++                        Slider(value: $controls.sizeScale, in: 0.5...2)
++                    }
++                }
++
++                Section("声音（下次启动生效）") {
++                    LabeledContent("游戏音量（\(Int(audioGain.wrappedValue.rounded()))%）") {
++                        Slider(value: audioGain, in: 10...200, step: 5)
++                    }
++                    Toggle("环绕声混合为立体声", isOn: audioDownmix)
++                    Picker("声音缓冲", selection: audioLead) {
++                        Text("60 毫秒（默认）").tag("")
++                        ForEach(["100", "150", "200", "300"], id: \.self) { value in
++                            Text("\(value) 毫秒").tag(value)
++                        }
++                        if !["", "100", "150", "200", "300"].contains(audioLead.wrappedValue) {
++                            Text("\(audioLead.wrappedValue) 毫秒（自定义）").tag(audioLead.wrappedValue)
++                        }
++                    }
++                    Text("这些选项只写入 PAL3 的 GameProfile，不影响 Madeira 的其他游戏。")
++                        .font(.caption).foregroundStyle(.secondary)
++                }
++
++                Section {
++                    NavigationLink("PAL3 专属配置文件") {
++                        LibraryGameConfigEditor(text: $profileText)
++                    }
++                } header: {
++                    Text("高级配置")
++                } footer: {
++                    Text("音频选项使用 Madeira 已支持的 env.MADEIRA_AUDIO_* 键；其余已保存的 GameProfile 行会保留。")
++                }
++            }
++            .navigationTitle("PAL3 游戏设置")
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbar {
++                ToolbarItem(placement: .confirmationAction) {
++                    Button("完成") { commit(); dismiss() }
++                }
++            }
++            .interactiveDismissDisabled()
++            .onAppear { gamepadMod.refresh() }
++        }
++    }
++
++    private func setGameConfig(_ key: String, value: String?) {
++        var output: [String] = []
++        var wrote = false
++        for raw in profileText.components(separatedBy: .newlines) {
++            let line = raw.trimmingCharacters(in: .whitespaces)
++            guard !line.isEmpty, !line.hasPrefix("#"), let equals = line.firstIndex(of: "=") else {
++                output.append(raw)
++                continue
++            }
++            let name = line[..<equals].trimmingCharacters(in: .whitespaces)
++            guard name == key else { output.append(raw); continue }
++            if !wrote, let value { output.append("\(key) = \(value)") }
++            wrote = true
++        }
++        if !wrote, let value { output.append("\(key) = \(value)") }
++        profileText = output.joined(separator: "\n").trimmingCharacters(in: .newlines)
++    }
++
++    private func commit() {
++        guard !didCommit else { return }
++        didCommit = true
++        GameProfile(windowsPath: entry.windowsPath).text = profileText
++        if var active = model.activeEntry {
++            active.resolution = resolution
++            active.display = model.displayMode.rawValue
++            model.activeEntry = active
++            model.save(active)
++        }
++        model.saveCurrentProfile()
++    }
++}
++
++struct PalRuntimeMemory: Equatable {
++    let footprintMB: Int?
++    let availableMB: Int
++
++    var effectiveLimitMB: Int? {
++        guard let footprintMB, footprintMB > 0, availableMB > 0 else { return nil }
++        return footprintMB + availableMB
++    }
++
++    static func read() -> PalRuntimeMemory {
++        let available = Int(jit_available_memory() / (1024 * 1024))
++        var info = task_vm_info_data_t()
++        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
++        let result = withUnsafeMutablePointer(to: &info) {
++            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
++                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
++            }
++        }
++        let footprint = result == KERN_SUCCESS ? Int(info.phys_footprint / (1024 * 1024)) : nil
++        return PalRuntimeMemory(footprintMB: footprint, availableMB: available)
++    }
++}
++
++/// Keeps the PAL3 app in landscape from its home screen through settings and play.
++@MainActor
++struct PalIOSOrientationRequest: UIViewRepresentable {
++    let landscape: Bool
++
++    func makeUIView(context: Context) -> PalIOSOrientationRequestView {
++        let view = PalIOSOrientationRequestView()
++        view.isUserInteractionEnabled = false
++        view.isAccessibilityElement = false
++        view.backgroundColor = .clear
++        view.setLandscape(landscape)
++        return view
++    }
++
++    func updateUIView(_ uiView: PalIOSOrientationRequestView, context: Context) {
++        uiView.setLandscape(landscape)
++    }
++}
++
++@MainActor
++final class PalIOSOrientationRequestView: UIView {
++    private var landscape = false
++    private var requestedLandscape: Bool?
++    private weak var requestedScene: UIWindowScene?
++
++    override func didMoveToWindow() {
++        super.didMoveToWindow()
++        window?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
++        requestSceneOrientationIfNeeded()
++    }
++
++    func setLandscape(_ requestedLandscape: Bool) {
++        let landscape = requestedLandscape
++        guard self.landscape != landscape else {
++            requestSceneOrientationIfNeeded()
++            return
++        }
++        self.landscape = landscape
++        PalIOSOrientationState.landscapeLocked = landscape
++        window?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
++        requestSceneOrientationIfNeeded()
++    }
++
++    private func requestSceneOrientationIfNeeded() {
++        guard let scene = window?.windowScene,
++              requestedLandscape != landscape || requestedScene !== scene else { return }
++        requestedLandscape = landscape
++        requestedScene = scene
++
++        let mask: UIInterfaceOrientationMask = landscape ? .landscape : .allButUpsideDown
++        let requested = landscape
++        scene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { [weak self] error in
++            guard let self else { return }
++            if self.landscape == requested {
++                self.requestedLandscape = nil
++                self.requestedScene = nil
++            }
++            LogStore.shared.log("[pal-ios-orientation] request=\(requested ? "landscape" : "adaptive") failed: \(error.localizedDescription)", level: .error)
++        }
++    }
++}
++
++@MainActor
++enum PalIOSOrientationState {
++    static var landscapeLocked = false
++}
++
++@MainActor
++final class PalIOSApplicationDelegate: NSObject, UIApplicationDelegate {
++    func application(_ application: UIApplication,
++                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
++        guard PalIOSBuild.singleGame else { return .allButUpsideDown }
++        return PalIOSOrientationState.landscapeLocked ? .landscape : .allButUpsideDown
++    }
++}
++
++@MainActor
++final class PalGameInstaller: ObservableObject {
++    enum Phase: Equatable {
++        case checking
++        case waitingForGameDirectory
++        case installing(done: Int, total: Int)
++        case ready
++        case failed(String)
++    }
++
++    static let shared = PalGameInstaller()
++    @Published private(set) var phase: Phase = .checking
++    @Published private(set) var fontOverlayStatus = ""
++    private var active = false
++
++    private init() {}
++
++    var ready: Bool { if case .ready = phase { return true }; return false }
++
++    func startOrRetry() {
++        guard !active else { return }
++        guard let resourceRoot = Bundle.main.resourceURL?.appendingPathComponent("PAL3", isDirectory: true),
++              let manifest = Bundle.main.url(forResource: "PalGameManifest", withExtension: "json") else {
++            phase = .failed("找不到随应用打包的适配补丁内容。请重新安装应用。")
++            return
++        }
++        guard let fontResourceRoot = Bundle.main.resourceURL?.appendingPathComponent("Pal3WineFonts", isDirectory: true),
++              let fontManifest = Bundle.main.url(forResource: "PalWineFontsManifest", withExtension: "json") else {
++            phase = .failed("找不到随应用打包的字体资源。请重新安装应用。")
++            return
++        }
++        active = true
++        phase = .checking
++        let driveRoot = LibraryModel.drive
++        let destination = driveRoot.appendingPathComponent(PalIOSBuild.gameFolder, isDirectory: true)
++        let marker = LibraryModel.documents.appendingPathComponent("PalIOS-install-state.json")
++        let fontDestination = driveRoot.appendingPathComponent("windows/fonts", isDirectory: true)
++        let fontMarker = LibraryModel.documents.appendingPathComponent("PalIOS-fonts-state.json")
++        Task.detached(priority: .utility) { [weak self] in
++            do {
++                try FileManager.default.createDirectory(at: driveRoot, withIntermediateDirectories: true)
++                let fontState = try Self.installFonts(resourceRoot: fontResourceRoot, manifest: fontManifest,
++                                                      destination: fontDestination, marker: fontMarker)
++                guard Self.hasGameDirectory(in: destination) else {
++                    try? FileManager.default.removeItem(at: marker)
++                    await self?.finish(.waitingForGameDirectory, fontState: fontState)
++                    return
++                }
++                let total = try Self.totalFiles(in: manifest)
++                try Self.removeConflictingDLLOverrides(in: destination)
++                let fastPath = (try? Self.isComplete(manifest: manifest, destination: destination, marker: marker)) == true
++                if !fastPath {
++                    await self?.setPhase(.installing(done: 0, total: total))
++                    try await Self.install(resourceRoot: resourceRoot, manifest: manifest,
++                                           destination: destination, marker: marker) { done in
++                        await self?.updateProgress(done: done, total: total)
++                    }
++                }
++                await self?.finish(.ready, fontState: fontState)
++            } catch {
++                await self?.finish(.failed("准备未完成：\(error.localizedDescription)"))
++            }
++        }
++    }
++
++    private func setPhase(_ next: Phase) { phase = next }
++
++    private func updateProgress(done: Int, total: Int) {
++        guard active else { return }
++        if case .installing = phase { phase = .installing(done: done, total: total) }
++    }
++
++    private func finish(_ next: Phase, fontState: FontOverlayState? = nil) {
++        if let fontState {
++            fontOverlayStatus = fontState.displayStatus
++            LogStore.shared.log("[pal-ios-fonts] overlay=ready files=\(fontState.fileCount) "
++                + "bytes=\(fontState.sourceBytes) added=\(fontState.copiedFiles) "
++                + "replaced-known-defaults=\(fontState.replacedDefaults) "
++                + "simsun=\(fontState.simsunStatus) simsun-sha256=\(fontState.simsunSHA256) "
++                + "manifest-sha256=\(fontState.manifestSHA256)")
++        }
++        phase = next
++        active = false
++        PalGamepadModController.shared.refresh()
++        let ready = next == .ready
++        PalIOSBuild.logStartup(installed: ready)
++    }
++
++    private struct GameManifest: Decodable {
++        struct File: Decodable { let path: String; let size: Int64?; let sha256: String? }
++        let source_file_count: Int
++        let source_bytes: Int64
++        let files: [File]
++        let preserve_existing: [String]
++    }
++
++    private struct FontManifest: Decodable {
++        struct File: Decodable { let path: String; let size: Int64; let sha256: String }
++        let source_file_count: Int
++        let source_bytes: Int64
++        let files: [File]
++        let known_wine_defaults: [File]
++    }
++
++    private struct FontOverlayState {
++        let fileCount: Int
++        let sourceBytes: Int64
++        let copiedFiles: Int
++        let replacedDefaults: Int
++        let simsunStatus: String
++        let simsunSHA256: String
++        let manifestSHA256: String
++
++        var displayStatus: String {
++            let replacements = replacedDefaults == 0 ? "" : "，替换已核对的 Wine 默认字体 \(replacedDefaults) 个"
++            return "字体已校验，补入 \(copiedFiles) 个\(replacements)。"
++        }
++    }
++
++    nonisolated private static func readManifest(_ url: URL) throws -> (GameManifest, String, Set<String>) {
++        let data = try Data(contentsOf: url)
++        let manifest = try JSONDecoder().decode(GameManifest.self, from: data)
++        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
++        let mutable = Set(manifest.preserve_existing.map { Self.canonicalPath($0) })
++        return (manifest, digest, mutable)
++    }
++
++    nonisolated private static func totalFiles(in url: URL) throws -> Int { try readManifest(url).0.files.count }
++
++    nonisolated private static func isComplete(manifest: URL, destination: URL, marker: URL) throws -> Bool {
++        let (index, digest, mutablePaths) = try readManifest(manifest)
++        guard let markerData = try? Data(contentsOf: marker),
++              let saved = try? JSONSerialization.jsonObject(with: markerData) as? [String: String],
++              saved["manifest_sha256"] == digest else { return false }
++        for item in index.files {
++            let key = canonicalPath(item.path)
++            if mutablePaths.contains(where: { key == $0 || key.hasPrefix($0 + "/") }) { continue }
++            let target = destination.appendingPathComponent(item.path)
++            let checkTarget: URL
++            if key == "plugins/pal3gamepad.dll" && !FileManager.default.fileExists(atPath: target.path) {
++                let disabledTarget = destination.appendingPathComponent(item.path + ".disabled")
++                checkTarget = FileManager.default.fileExists(atPath: disabledTarget.path) ? disabledTarget : target
++            } else {
++                checkTarget = target
++            }
++            guard let size = item.size, let sha256 = item.sha256 else {
++                if !FileManager.default.fileExists(atPath: checkTarget.path) { return false }
++                continue
++            }
++            guard (try? matches(checkTarget, size: size, sha256: sha256)) == true else { return false }
++        }
++        return true
++    }
++
++    nonisolated private static func hasGameDirectory(in destination: URL) -> Bool {
++        var isDirectory: ObjCBool = false
++        return FileManager.default.fileExists(atPath: destination.path, isDirectory: &isDirectory) && isDirectory.boolValue
++    }
++
++    nonisolated private static func removeConflictingDLLOverrides(in destination: URL) throws {
++        let manager = FileManager.default
++        if let entries = try? manager.contentsOfDirectory(at: destination, includingPropertiesForKeys: [.isRegularFileKey], options: []) {
++            for entry in entries where ["d3d9.dll", "wined3d.dll"].contains(entry.lastPathComponent.lowercased()) {
++                try? manager.removeItem(at: entry)
++            }
++        }
++        let file = destination.appendingPathComponent("dinput.dll")
++        let size: Int64 = 442368
++        guard regularFileMatchesSize(file, size: size) else { return }
++        let legacyHash = "748590ae79d3f6abbbfa28f508cdf885e6e7ce25964f95697308d3b7e0943b5a"
++        if try matches(file, size: size, sha256: legacyHash) {
++            try manager.removeItem(at: file)
++        }
++    }
++
++    nonisolated private static func install(resourceRoot: URL, manifest: URL, destination: URL, marker: URL,
++                                            progress: @escaping @Sendable (Int) async -> Void) async throws {
++        let (index, digest, mutablePaths) = try readManifest(manifest)
++        let manager = FileManager.default
++        let hadPriorSetup = manager.fileExists(atPath: marker.path)
++        try manager.createDirectory(at: destination, withIntermediateDirectories: true)
++
++        let incoming = destination.appendingPathComponent(".pal-ios-incoming", isDirectory: true)
++        if manager.fileExists(atPath: incoming.path) { try manager.removeItem(at: incoming) }
++        try manager.createDirectory(at: incoming, withIntermediateDirectories: true)
++
++        var done = 0
++        for item in index.files {
++            let relative = item.path
++            guard safeRelativePath(relative) else {
++                throw NSError(domain: "PalIOSInstall", code: 2, userInfo: [NSLocalizedDescriptionKey: "PAL3 清单包含无效路径。"])
++            }
++            let source = resourceRoot.appendingPathComponent(relative)
++            let target = destination.appendingPathComponent(relative)
++            let disabledTarget = destination.appendingPathComponent(relative + ".disabled")
++            let key = canonicalPath(relative)
++            if key == "plugins/pal3gamepad.dll"
++                && hadPriorSetup
++                && !manager.fileExists(atPath: target.path)
++                && manager.fileExists(atPath: disabledTarget.path) {
++                if let size = item.size, let sha256 = item.sha256,
++                   try matches(disabledTarget, size: size, sha256: sha256) {
++                    done += 1
++                    await progress(done)
++                    continue
++                }
++                guard manager.fileExists(atPath: source.path) else {
++                    throw NSError(domain: "PalIOSInstall", code: 3, userInfo: [NSLocalizedDescriptionKey: "安装资源缺失：\(relative)"])
++                }
++                let temp = incoming.appendingPathComponent(relative)
++                try manager.createDirectory(at: temp.deletingLastPathComponent(), withIntermediateDirectories: true)
++                try manager.copyItem(at: source, to: temp)
++                if let size = item.size, let sha256 = item.sha256,
++                   try matches(temp, size: size, sha256: sha256) == false {
++                    try? manager.removeItem(at: temp)
++                    throw NSError(domain: "PalIOSInstall", code: 4, userInfo: [NSLocalizedDescriptionKey: "适配文件安装校验失败：\(relative)"])
++                }
++                try manager.removeItem(at: disabledTarget)
++                try manager.moveItem(at: temp, to: disabledTarget)
++                done += 1
++                await progress(done)
++                continue
++            }
++            if manager.fileExists(atPath: target.path) {
++                let preserveUserData = hadPriorSetup && mutablePaths.contains(where: { key == $0 || key.hasPrefix($0 + "/") })
++                if preserveUserData {
++                    done += 1
++                    await progress(done)
++                    continue
++                }
++                if let size = item.size, let sha256 = item.sha256,
++                   try matches(target, size: size, sha256: sha256) {
++                    done += 1
++                    await progress(done)
++                    continue
++                }
++            }
++            guard manager.fileExists(atPath: source.path) else {
++                throw NSError(domain: "PalIOSInstall", code: 3, userInfo: [NSLocalizedDescriptionKey: "安装资源缺失：\(relative)"])
++            }
++            let temp = incoming.appendingPathComponent(relative)
++            try manager.createDirectory(at: temp.deletingLastPathComponent(), withIntermediateDirectories: true)
++            try manager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
++            try manager.copyItem(at: source, to: temp)
++            if let size = item.size, let sha256 = item.sha256,
++               try matches(temp, size: size, sha256: sha256) == false {
++                try? manager.removeItem(at: temp)
++                throw NSError(domain: "PalIOSInstall", code: 4, userInfo: [NSLocalizedDescriptionKey: "适配文件安装校验失败：\(relative)"])
++            }
++            if manager.fileExists(atPath: target.path) { try manager.removeItem(at: target) }
++            try manager.moveItem(at: temp, to: target)
++            if key == "plugins/pal3gamepad.dll" && !hadPriorSetup && manager.fileExists(atPath: disabledTarget.path) {
++                try? manager.removeItem(at: disabledTarget)
++            }
++            done += 1
++            await progress(done)
++        }
++
++        try manager.removeItem(at: incoming)
++        let state: [String: String] = ["manifest_sha256": digest, "game_folder": "PAL3"]
++        let markerData = try JSONSerialization.data(withJSONObject: state, options: [.sortedKeys])
++        try markerData.write(to: marker, options: .atomic)
++    }
++
++    nonisolated private static func installFonts(resourceRoot: URL, manifest: URL, destination: URL,
++                                                  marker: URL) throws -> FontOverlayState {
++        let manifestData = try Data(contentsOf: manifest)
++        let index = try JSONDecoder().decode(FontManifest.self, from: manifestData)
++        let manifestDigest = SHA256.hash(data: manifestData).map { String(format: "%02x", $0) }.joined()
++        guard index.files.count == index.source_file_count,
++              index.files.reduce(Int64(0), { $0 + $1.size }) == index.source_bytes,
++              index.files.contains(where: { $0.path == "simsun.ttc" }),
++              Set(index.files.map(\.path)).count == index.files.count,
++              index.files.allSatisfy({ safeFontName($0.path) }),
++              Set(index.known_wine_defaults.map(\.path)).count == index.known_wine_defaults.count,
++              index.known_wine_defaults.allSatisfy({ safeFontName($0.path) }) else {
++            throw NSError(domain: "PalIOSFonts", code: 1,
++                          userInfo: [NSLocalizedDescriptionKey: "字体清单无效或缺少 simsun.ttc。"])
++        }
++
++        if let markerData = try? Data(contentsOf: marker),
++           let saved = try? JSONSerialization.jsonObject(with: markerData) as? [String: String],
++           saved["manifest_sha256"] == manifestDigest,
++           let copied = Int(saved["added_files"] ?? ""),
++           let replacedDefaults = Int(saved["replaced_defaults"] ?? ""),
++           let simsunStatus = saved["simsun_status"],
++           let simsunHash = saved["simsun_sha256"],
++           index.files.allSatisfy({ regularFileMatchesSize(destination.appendingPathComponent($0.path), size: $0.size) }) {
++            return FontOverlayState(fileCount: index.files.count, sourceBytes: index.source_bytes,
++                                    copiedFiles: copied, replacedDefaults: replacedDefaults,
++                                    simsunStatus: simsunStatus, simsunSHA256: simsunHash,
++                                    manifestSHA256: manifestDigest)
++        }
++
++        let manager = FileManager.default
++        try manager.createDirectory(at: destination, withIntermediateDirectories: true)
++        var copied = 0
++        var replacedDefaults = 0
++        var simsunStatus = "missing"
++        var simsunSHA = "missing"
++        let knownDefaults = Dictionary(uniqueKeysWithValues: index.known_wine_defaults.map { ($0.path, $0) })
++
++        for item in index.files {
++            let source = resourceRoot.appendingPathComponent(item.path)
++            guard try matches(source, size: item.size, sha256: item.sha256) else {
++                throw NSError(domain: "PalIOSFonts", code: 2,
++                              userInfo: [NSLocalizedDescriptionKey: "随应用打包的字体校验失败：\(item.path)"])
++            }
++            let target = destination.appendingPathComponent(item.path)
++            var replaceKnownDefault = false
++            if manager.fileExists(atPath: target.path) {
++                if (try? matches(target, size: item.size, sha256: item.sha256)) == true {
++                    if item.path == "simsun.ttc" {
++                        simsunStatus = "already-matching"
++                        simsunSHA = item.sha256
++                    }
++                } else {
++                    if let baseline = knownDefaults[item.path],
++                       (try? matches(target, size: baseline.size, sha256: baseline.sha256)) == true {
++                        replaceKnownDefault = true
++                    } else {
++                        throw NSError(domain: "PalIOSFonts", code: 5,
++                                      userInfo: [NSLocalizedDescriptionKey:
++                                        "字体目录已有 \(item.path)，但内容与随应用字体不符。为保护已有文件，已停止启动。"])
++                    }
++                }
++                if !replaceKnownDefault { continue }
++            }
++
++            let temporary = destination.appendingPathComponent(".palios-\(UUID().uuidString)-\(item.path)")
++            try manager.copyItem(at: source, to: temporary)
++            guard try matches(temporary, size: item.size, sha256: item.sha256) else {
++                try? manager.removeItem(at: temporary)
++                throw NSError(domain: "PalIOSFonts", code: 3,
++                              userInfo: [NSLocalizedDescriptionKey: "字体复制后校验失败：\(item.path)"])
++            }
++            if replaceKnownDefault {
++                let result = temporary.path.withCString { sourcePath in
++                    target.path.withCString { targetPath in Darwin.rename(sourcePath, targetPath) }
++                }
++                guard result == 0 else {
++                    let code = errno
++                    try? manager.removeItem(at: temporary)
++                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(code),
++                                  userInfo: [NSLocalizedDescriptionKey: "替换已核对的 Wine 默认字体失败：\(item.path)"])
++                }
++            } else {
++                do {
++                    try manager.moveItem(at: temporary, to: target)
++                } catch {
++                    try? manager.removeItem(at: temporary)
++                    throw error
++                }
++            }
++            if replaceKnownDefault { replacedDefaults += 1 } else { copied += 1 }
++            if item.path == "simsun.ttc" {
++                simsunStatus = "installed"
++                simsunSHA = item.sha256
++            }
++        }
++
++        let simsun = destination.appendingPathComponent("simsun.ttc")
++        guard manager.fileExists(atPath: simsun.path) else {
++            throw NSError(domain: "PalIOSFonts", code: 4,
++                          userInfo: [NSLocalizedDescriptionKey: "字体目录没有 simsun.ttc，无法启动 PAL3。"])
++        }
++        if simsunSHA == "missing" { simsunSHA = "preserved-existing" }
++        let state: [String: String] = [
++            "manifest_sha256": manifestDigest,
++            "added_files": String(copied),
++            "replaced_defaults": String(replacedDefaults),
++            "simsun_status": simsunStatus,
++            "simsun_sha256": simsunSHA,
++        ]
++        try JSONSerialization.data(withJSONObject: state, options: [.sortedKeys]).write(to: marker, options: .atomic)
++        return FontOverlayState(fileCount: index.files.count, sourceBytes: index.source_bytes,
++                                copiedFiles: copied, replacedDefaults: replacedDefaults,
++                                simsunStatus: simsunStatus, simsunSHA256: simsunSHA,
++                                manifestSHA256: manifestDigest)
++    }
++
++    nonisolated private static func safeFontName(_ path: String) -> Bool {
++        !path.isEmpty && !path.contains("/") && !path.contains("\\") && path != "." && path != ".."
++    }
++
++    nonisolated private static func regularFileMatchesSize(_ file: URL, size: Int64) -> Bool {
++        guard let attributes = try? FileManager.default.attributesOfItem(atPath: file.path),
++              attributes[.type] as? FileAttributeType == .typeRegular,
++              (attributes[.size] as? NSNumber)?.int64Value == size else { return false }
++        return true
++    }
++
++    nonisolated private static func matches(_ file: URL, size: Int64, sha256: String) throws -> Bool {
++        let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
++        guard (attributes[.size] as? NSNumber)?.int64Value == size else { return false }
++        let handle = try FileHandle(forReadingFrom: file)
++        defer { try? handle.close() }
++        var hash = SHA256()
++        while let chunk = try handle.read(upToCount: 1024 * 1024), !chunk.isEmpty { hash.update(data: chunk) }
++        let actual = hash.finalize().map { String(format: "%02x", $0) }.joined()
++        return actual.caseInsensitiveCompare(sha256) == .orderedSame
++    }
++
++    nonisolated private static func canonicalPath(_ path: String) -> String { path.replacingOccurrences(of: "\\", with: "/").lowercased() }
++
++    nonisolated private static func safeRelativePath(_ path: String) -> Bool {
++        !path.isEmpty && !path.hasPrefix("/") && !path.split(whereSeparator: { $0 == "/" || $0 == "\\" }).contains("..")
++    }
++}
++
++struct PalIOSHome: View {
++    let onPlay: () -> Void
++    let onEnableJIT: (@escaping () -> Void) -> Void
++    let startDock: (DockGame, Bool) -> Void
++
++    @StateObject private var installer = PalGameInstaller.shared
++    @ObservedObject private var jitCoordinator = JITCoordinator.shared
++    @State private var jitReady = StikJITHelper.ready
++    @State private var entitlements = EntitlementStatus.check()
++    @State private var memory = PalRuntimeMemory.read()
++    @State private var cover: UIImage?
++    @State private var showMadeiraSettings = false
++
++    private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
++
++    private var memoryReady: Bool { entitlements.increasedMemory && memory.effectiveLimitMB != nil }
++    private var canPlay: Bool { installer.ready && jitReady && memoryReady && wine_process_is_running() == 0 }
++
++    var body: some View {
++        ZStack {
++            LinearGradient(colors: [Color(red: 0.035, green: 0.06, blue: 0.105), Color(red: 0.06, green: 0.12, blue: 0.17), Color(red: 0.08, green: 0.20, blue: 0.23)], startPoint: .topLeading, endPoint: .bottomTrailing)
++                .ignoresSafeArea()
++            ScrollView(showsIndicators: false) {
++                VStack(alignment: .leading, spacing: 18) {
++                    hero
++                    VStack(spacing: 10) {
++                        jitStatusRow
++                        memoryStatusRow
++                        gameFilesStatusRow
++                    }
++                    Button(action: onPlay) {
++                        HStack(spacing: 10) {
++                            Image(systemName: canPlay ? "play.fill" : "lock.fill").font(.headline)
++                            Text(canPlay ? "启动游戏" : "完成准备后启动").font(.headline.weight(.semibold))
++                        }
++                        .frame(maxWidth: .infinity, minHeight: 58)
++                        .background(canPlay ? Color(red: 0.77, green: 0.39, blue: 0.20) : Color.white.opacity(0.11), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
++                        .foregroundStyle(.white.opacity(canPlay ? 1 : 0.56))
++                    }
++                    .buttonStyle(.plain)
++                    .disabled(!canPlay)
++                    .accessibilityHint(canPlay ? "启动仙剑奇侠传3" : "请先开启 JIT、确认内存并将游戏放入 wine/drive_c/PAL3")
++                    Text("游戏目录路径：文件 → 我的 iPhone → 仙剑奇侠传3 → wine/drive_c/PAL3")
++                        .font(.footnote)
++                        .foregroundStyle(.white.opacity(0.55))
++                        .frame(maxWidth: .infinity)
++                        .multilineTextAlignment(.center)
++                }
++                .padding(.horizontal, 22)
++                .padding(.top, 22)
++                .padding(.bottom, 30)
++                .frame(maxWidth: 640)
++                .frame(maxWidth: .infinity)
++            }
++        }
++        .preferredColorScheme(.dark)
++        .sheet(isPresented: $showMadeiraSettings,
++               onDismiss: { TouchControlsHost.setHidden(false) }) {
++            PalIOSMadeiraSettingsSheet(startDock: startDock)
++        }
++        .onAppear {
++            PalIOSSettingsActions.startDock = startDock
++            installer.startOrRetry()
++            refreshReadiness()
++            loadCover()
++        }
++        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
++            installer.startOrRetry()
++            refreshReadiness()
++            loadCover()
++        }
++        .onChange(of: installer.ready) { _, _ in loadCover() }
++        .onReceive(clock) { _ in refreshJITReadiness() }
++    }
++
++    private var hero: some View {
++        ZStack(alignment: .bottomLeading) {
++            GeometryReader { geometry in
++                Group {
++                    if let cover {
++                        Image(uiImage: cover).resizable().scaledToFill()
++                    } else {
++                        LinearGradient(colors: [Color(red: 0.28, green: 0.43, blue: 0.45), Color(red: 0.12, green: 0.19, blue: 0.25)], startPoint: .top, endPoint: .bottomTrailing)
++                    }
++                }
++                .frame(width: geometry.size.width, height: geometry.size.height)
++                .clipped()
++            }
++            LinearGradient(colors: [.clear, .black.opacity(0.12), .black.opacity(0.82)], startPoint: .center, endPoint: .bottom)
++            VStack(alignment: .leading, spacing: 7) {
++                Text(PalIOSBuild.title).font(.system(size: 29, weight: .bold, design: .rounded)).foregroundStyle(.white)
++            }
++            .padding(22)
++        }
++        .frame(height: 220)
++        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
++        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(.white.opacity(0.12), lineWidth: 1))
++        .shadow(color: .black.opacity(0.25), radius: 22, y: 12)
++        .overlay(alignment: .topTrailing) {
++            Button {
++                TouchControlsHost.setHidden(true)
++                showMadeiraSettings = true
++            } label: {
++                Label("Madeira 设置", systemImage: "gearshape.fill")
++                    .font(.subheadline.weight(.semibold))
++                    .foregroundStyle(.white)
++                    .padding(.horizontal, 13)
++                    .frame(height: 42)
++                    .background(.black.opacity(0.48), in: Capsule())
++            }
++            .buttonStyle(.plain)
++            .padding(14)
++            .accessibilityHint("打开 Madeira 的完整设置页面")
++        }
++    }
++
++    private var jitStatusRow: some View {
++        HStack(spacing: 10) {
++            Button(action: activateJIT) {
++                statusRowLabel(
++                    symbol: "bolt.circle.fill",
++                    title: "JIT 实时状态",
++                    value: jitReady ? "已开启" : (jitCoordinator.busy ? "正在开启" : "未开启"),
++                    note: jitReady ? "点击刷新状态" : (jitCoordinator.error ?? "点按尝试开启；失败时自动打开设置与配对"),
++                    ready: jitReady,
++                    running: jitCoordinator.busy
++                )
++            }
++            .buttonStyle(.plain)
++            .accessibilityHint(jitReady ? "刷新 JIT 状态" : "尝试开启 JIT；失败后打开设置与配对")
++
++            Button {
++                jitCoordinator.showSetup = true
++            } label: {
++                Image(systemName: "gearshape")
++                    .font(.system(size: 17, weight: .semibold))
++                    .foregroundStyle(.white.opacity(0.82))
++                    .frame(width: 44, height: 44)
++                    .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
++                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
++            }
++            .buttonStyle(.plain)
++            .accessibilityLabel("JIT 设置与设备配对")
++            .accessibilityHint("打开 JIT 方法选择、内置 StikJIT 和设备配对设置")
++        }
++    }
++
++    private var memoryStatusRow: some View {
++        Button(action: refreshMemoryReadiness) {
++            statusRowLabel(
++                symbol: "memorychip",
++                title: "内存额度",
++                value: memoryValue,
++                note: memoryNote,
++                ready: memoryReady,
++                running: false
++            )
++        }
++        .buttonStyle(.plain)
++        .accessibilityHint("刷新增强内存权限和当前可用额度")
++    }
++
++    private var gameFilesStatusRow: some View {
++        Button(action: installer.startOrRetry) {
++            statusRowLabel(
++                symbol: "folder.fill",
++                title: "游戏目录",
++                value: gameFilesValue,
++                note: gameFilesNote,
++                ready: installer.ready,
++                running: gameFilesRunning
++            )
++        }
++        .buttonStyle(.plain)
++        .accessibilityHint(installer.ready ? "刷新游戏目录状态" : "重新检测 wine/drive_c/PAL3 游戏目录")
++    }
++
++    private func statusRowLabel(symbol: String, title: String, value: String, note: String,
++                                ready: Bool, running: Bool) -> some View {
++        HStack(spacing: 13) {
++            Image(systemName: running ? "arrow.triangle.2.circlepath" : symbol)
++                .font(.system(size: 20, weight: .semibold))
++                .foregroundStyle(ready ? Color(red: 0.40, green: 0.83, blue: 0.68) : .orange)
++                .frame(width: 30, height: 34)
++            VStack(alignment: .leading, spacing: 4) {
++                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
++                Text(note).font(.caption2).foregroundStyle(.white.opacity(0.58))
++                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
++            }
++            Spacer(minLength: 8)
++            VStack(alignment: .trailing, spacing: 6) {
++                Text(value).font(.caption.weight(.semibold)).foregroundStyle(ready ? Color(red: 0.52, green: 0.86, blue: 0.73) : .white.opacity(0.83))
++                    .multilineTextAlignment(.trailing)
++                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.4))
++            }
++        }
++        .padding(.horizontal, 15)
++        .padding(.vertical, 12)
++        .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
++        .background(.white.opacity(0.075), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
++        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(.white.opacity(0.09), lineWidth: 1))
++        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
++    }
++
++    private var memoryValue: String {
++        guard entitlements.increasedMemory else { return "未授权" }
++        guard let limit = memory.effectiveLimitMB else { return "读取中" }
++        return "约 \(limit) MB"
++    }
++
++    private var memoryNote: String {
++        guard entitlements.increasedMemory else { return "未检测到增强内存权限，点按重新检查" }
++        guard let footprint = memory.footprintMB else { return "增强内存权限已授权，当前额度暂不可读" }
++        return "已授权 · 当前占用 \(footprint) MB，可用 \(memory.availableMB) MB"
++    }
++
++    private var gameFilesRunning: Bool {
++        if case .checking = installer.phase { return true }
++        if case .installing = installer.phase { return true }
++        return false
++    }
++
++    private var gameFilesValue: String {
++        switch installer.phase {
++        case .checking: return "检查中"
++        case .waitingForGameDirectory: return "待放入"
++        case .installing(let done, let total): return "\(done) / \(total)"
++        case .ready: return "已就绪"
++        case .failed: return "需重试"
++        }
++    }
++
++    private var gameFilesNote: String {
++        switch installer.phase {
++        case .checking: return "正在检测 wine/drive_c/PAL3 目录"
++        case .waitingForGameDirectory: return "请将游戏文件夹复制到「文件 → 我的 iPhone → 仙剑奇侠传3 → wine/drive_c/PAL3」，点按刷新"
++        case .installing: return "正在写入适配补丁与手柄插件"
++        case .ready: return "已检测到 wine/drive_c/PAL3 目录，可直接启动游戏"
++        case .failed(let message): return message
++        }
++    }
++
++    private func refreshReadiness() {
++        refreshJITReadiness()
++        refreshMemoryReadiness()
++        PalGamepadModController.shared.refresh()
++    }
++
++    private func refreshJITReadiness() {
++        jitReady = StikJITHelper.ready
++    }
++
++    private func refreshMemoryReadiness() {
++        entitlements = EntitlementStatus.check()
++        memory = PalRuntimeMemory.read()
++    }
++
++    private func activateJIT() {
++        refreshJITReadiness()
++        guard !jitReady, !jitCoordinator.busy else { return }
++        onEnableJIT {
++            jitCoordinator.showSetup = true
++        }
++    }
++
++    private func loadCover() {
++        let localCover = LibraryModel.drive.appendingPathComponent("PAL3/cover.png")
++        if let image = UIImage(contentsOfFile: localCover.path) {
++            cover = image
++            return
++        }
++        guard let url = Bundle.main.resourceURL?.appendingPathComponent("PAL3/cover.png"),
++              let image = UIImage(contentsOfFile: url.path) else { return }
++        cover = image
++    }
++}
+diff --git a/app/Madeira/SettingsPages.swift b/app/Madeira/SettingsPages.swift
+index 646eb05..cf55a3b 100644
+--- a/app/Madeira/SettingsPages.swift
++++ b/app/Madeira/SettingsPages.swift
+@@ -92,21 +92,47 @@ struct SettingsPagesList: View {
+     var startDock: (DockGame, Bool) -> Void
+     @ObservedObject private var jitState = LibraryJITState.shared
+     @ObservedObject private var liquidMetal = LiquidMetalSetting.shared
++    @ObservedObject private var palControls = TouchControlsModel.shared
++    @ObservedObject private var gamepadMod = PalGamepadModController.shared
++    @AppStorage(PalIOSBuild.displayModeKey) private var palDisplayMode = DisplayMode.fit.rawValue
+ 
+     var body: some View {
+         Form {
++            if PalIOSBuild.singleGame {
++                Section("PAL3") {
++                    Toggle("触屏控制", isOn: $palControls.visible)
++                    if gamepadMod.installed {
++                        Toggle("原生手柄模组", isOn: gamepadMod.enabledBinding)
++                    }
++                    Picker("PAL3 画面比例", selection: $palDisplayMode) {
++                        ForEach(DisplayMode.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) }
++                    }
++                }
++            }
+             Section { LibraryStatus().listRowBackground(Color.clear) }
+             ForEach(Array(SettingsPages.groups.enumerated()), id: \.offset) { _, group in
+-                let pages = group.1.filter(\.shown)
++                let pages = group.1.filter(\.shown).filter { page in
++                    !PalIOSBuild.singleGame || ![.steam, .gog, .itch, .epic, .ea].contains(page)
++                }
+                 if !pages.isEmpty {
+                     Section {
+                         ForEach(pages, id: \.self) { page in
+                             NavigationLink { SettingsPageView(page: page, startDock: startDock) } label: { row(page) }
+                         }
+-                    } header: { if let title = group.0 { Text(title) } }
++                    } header: {
++                        if let title = group.0 {
++                            Text(PalIOSBuild.singleGame && pages == [.runtimes] ? "运行环境" : title)
++                        }
++                    }
+                 }
+             }
+         }
++        .onAppear {
++            if PalIOSBuild.singleGame { gamepadMod.refresh() }
++        }
++        .onChange(of: palDisplayMode) { _, value in
++            PalIOSBuild.chooseDisplayMode(value)
++        }
+     }
+ 
+     @ViewBuilder private func row(_ page: SettingsPages.Page) -> some View {
+diff --git a/app/Madeira/TouchControlPresets.swift b/app/Madeira/TouchControlPresets.swift
+index 263dd9e..cf9803f 100644
+--- a/app/Madeira/TouchControlPresets.swift
++++ b/app/Madeira/TouchControlPresets.swift
+@@ -68,6 +68,9 @@ struct GestureZone: Codable, Identifiable, Equatable {
+     /// Stick: full deflection distance is 70 pt / sensitivity. Swipe: the swipe
+     /// length is 36 pt / sensitivity. Look: mouse counts per point.
+     var sensitivity = 1.0
++    /// Optional so zones saved before per-stick inversion continue to decode.
++    var invertX: Bool? = nil
++    var invertY: Bool? = nil
+     func contains(_ p: CGPoint, in size: CGSize) -> Bool { rect(in: size).contains(p) }
+     /// Locked in place: the editor selects it but will not move or resize it.
+     var locked: Bool?
+@@ -111,6 +114,82 @@ struct ControlPresetScreen: Equatable {
+ enum ControlPresetLayout {
+     static let xboxID = "builtin.xbox"
+     static let xboxName = "Xbox controller"
++    static let pal3MobileID = "builtin.pal3mobile"
++    static let pal3MobileName = "PAL3 移动布局"
++    static let pal3MobileDualCameraID = "builtin.pal3mobile.dual-camera"
++    static let pal3MobileDualCameraName = "PAL3 优化布局"
++
++    /// Side-only thumb zones keep the central 4:3 PAL3 menu directly tappable.
++    static let pal3MobileZones: [GestureZone] = {
++        var move = GestureZone()
++        move.x = 0.07; move.y = 0.30; move.w = 0.12; move.h = 0.64
++        move.kind = .stick; move.stick = .pad("LS"); move.sensitivity = 1.05
++        var camera = GestureZone()
++        camera.x = 0.81; camera.y = 0.22; camera.w = 0.12; camera.h = 0.38
++        camera.kind = .stick; camera.stick = .pad("RS"); camera.sensitivity = 1.0
++        return [move, camera]
++    }()
++
++    /// Exact previous preset state, retained only to migrate untouched installs.
++    static let pal3MobileDualCameraLegacyZones: [GestureZone] = {
++        var move = GestureZone()
++        move.x = 0.07; move.y = 0.18; move.w = 0.17; move.h = 0.46
++        move.kind = .stick; move.stick = .pad("LS"); move.sensitivity = 1.05
++        var leftCamera = GestureZone()
++        leftCamera.x = 0.07; leftCamera.y = 0.66; leftCamera.w = 0.17; leftCamera.h = 0.28
++        leftCamera.kind = .stick; leftCamera.stick = .pad("RS"); leftCamera.sensitivity = 1.0
++        leftCamera.invertX = true; leftCamera.invertY = true
++        var rightCamera = GestureZone()
++        rightCamera.x = 0.76; rightCamera.y = 0.18; rightCamera.w = 0.17; rightCamera.h = 0.46
++        rightCamera.kind = .stick; rightCamera.stick = .pad("RS"); rightCamera.sensitivity = 1.0
++        return [move, leftCamera, rightCamera]
++    }()
++
++    /// The dual-camera layout uses a visible LS button below the mirrored RS.
++    /// The right RS keeps the center band clear for direct PAL3 taps.
++    static let pal3MobileDualCameraZones: [GestureZone] = {
++        var leftCamera = GestureZone()
++        leftCamera.x = 0.07; leftCamera.y = 0.18; leftCamera.w = 0.17; leftCamera.h = 0.46
++        leftCamera.kind = .stick; leftCamera.stick = .pad("RS"); leftCamera.sensitivity = 1.0
++        leftCamera.invertX = true; leftCamera.invertY = true
++        var rightCamera = GestureZone()
++        rightCamera.x = 0.76; rightCamera.y = 0.18; rightCamera.w = 0.17; rightCamera.h = 0.46
++        rightCamera.kind = .stick; rightCamera.stick = .pad("RS"); rightCamera.sensitivity = 1.0
++        return [leftCamera, rightCamera]
++    }()
++
++    /// iPhone landscape positions: movement/camera live in the pillar areas;
++    /// face actions form a compact right-bottom diamond. No L3/R3 controls.
++    static func pal3MobileControls() -> [TouchControl] {
++        var result: [TouchControl] = []
++        func add(_ name: String, _ scale: Double, _ x: Double, _ y: Double) {
++            var c = TouchControl()
++            c.action = .pad(name); c.scale = scale; c.nx = x; c.ny = y
++            result.append(c)
++        }
++        // XInput triggers/bumpers: LT/LB left edge, RT/RB right edge.
++        add("LT", 0.48, 0.10, 0.07); add("LB", 0.48, 0.10, 0.15)
++        add("RT", 0.48, 0.90, 0.07); add("RB", 0.48, 0.90, 0.15)
++        // Face buttons use XInput positions. The game or imported mod maps the actions.
++        let face: Double = 0.72
++        add("Y", face, 0.83, 0.655)
++        add("X", face, 0.78, 0.74)
++        add("B", face, 0.88, 0.74)
++        add("A", face, 0.83, 0.825)
++        // View switches leader; Menu is the game's Start action.
++        add("View", 0.48, 0.093, 0.925)
++        add("Menu", 0.48, 0.907, 0.925)
++        return result
++    }
++
++    static func pal3MobileDualCameraControls() -> [TouchControl] {
++        var result = pal3MobileControls()
++        var move = TouchControl()
++        move.action = .pad("LS"); move.scale = 1.3; move.nx = 0.155; move.ny = 0.80
++        result.append(move)
++        return result
++    }
++
+     /// Mirrors `TouchControlsModel.baseDiameter`.
+     static let baseDiameter = 64.0
+ 
+@@ -232,10 +311,17 @@ enum ControlPresetLayout {
+ /// The layout list: built-ins (read-only, in code), then the user's own
+ /// (persisted). Pure value type; `ControlPresetsModel` owns the file.
+ struct ControlPresetStore: Equatable {
+-    static let builtIns: [ControlPreset] = [
+-        ControlPreset(id: ControlPresetLayout.xboxID, name: ControlPresetLayout.xboxName,
+-                      controls: ControlPresetLayout.xbox(for: .referencePhone)),
+-    ]
++    static let builtIns: [ControlPreset] = {
++        if PalIOSBuild.singleGame {
++            return [ControlPreset(id: ControlPresetLayout.pal3MobileDualCameraID,
++                                  name: ControlPresetLayout.pal3MobileDualCameraName,
++                                  controls: ControlPresetLayout.pal3MobileDualCameraControls(),
++                                  zones: ControlPresetLayout.pal3MobileDualCameraZones)]
++        }
++        return [ControlPreset(id: ControlPresetLayout.xboxID,
++                              name: ControlPresetLayout.xboxName,
++                              controls: ControlPresetLayout.xbox(for: .referencePhone))]
++    }()
+     static let maxNameLength = 40
+ 
+     private(set) var user: [ControlPreset] = []
+@@ -369,13 +455,13 @@ extension ControlPresetStore {
+ /// Main thread only, like the overlay that drives it.
+ final class ControlPresetsModel: ObservableObject {
+     static let shared = ControlPresetsModel()
+-    static let enabled = GamepadInput.flag("MADEIRA_CONTROL_PRESETS")
++    static let enabled = PalIOSBuild.singleGame || GamepadInput.flag("MADEIRA_CONTROL_PRESETS")
+     /// Opt-in. "No madeira-controls.json" is not a fresh install: the file is
+     /// only written once the controls or their visibility change, so an
+     /// existing user who never touched them has none either and would get an
+     /// 18-button overlay they did not ask for. Nothing on disk tells the two
+     /// apart reliably, so the built-in is applied automatically only on request.
+-    static let xboxDefault = GamepadInput.optIn("MADEIRA_CONTROLS_XBOX_DEFAULT")
++    static let xboxDefault = !PalIOSBuild.singleGame && GamepadInput.optIn("MADEIRA_CONTROLS_XBOX_DEFAULT")
+ 
+     @Published private(set) var store = ControlPresetStore()
+     /// A file that exists and cannot be read is left untouched: saving is
+@@ -389,24 +475,110 @@ final class ControlPresetsModel: ObservableObject {
+     }
+ 
+     private init() {
+-        guard let d = try? Data(contentsOf: Self.url) else { return }
+-        do {
+-            store = try ControlPresetStore.decoded(d)
+-        } catch {
+-            readOnly = true
+-            log("unreadable file kept, saving disabled: \(error.localizedDescription)")
++        if let d = try? Data(contentsOf: Self.url) {
++            do {
++                store = try ControlPresetStore.decoded(d)
++            } catch {
++                readOnly = true
++                log("unreadable file kept, saving disabled: \(error.localizedDescription)")
++            }
++        }
++        migratePristineLegacyDualCamera()
++        migrateRetiredPal3Layouts()
++    }
++
++    private static func matches(_ actual: [TouchControl], _ expected: [TouchControl]) -> Bool {
++        guard actual.count == expected.count else { return false }
++        return zip(actual, expected).allSatisfy { pair in
++            var value = pair.0
++            value.id = pair.1.id
++            return value == pair.1
++        }
++    }
++
++    private static func matches(_ actual: [GestureZone], _ expected: [GestureZone]) -> Bool {
++        guard actual.count == expected.count else { return false }
++        return zip(actual, expected).allSatisfy { pair in
++            var value = pair.0
++            value.id = pair.1.id
++            return value == pair.1
++        }
++    }
++
++    /// Upgrade only the untouched built-in layout. Any edit clears its active
++    /// ID or changes a persisted field, so custom/unsaved work stays intact.
++    private func migratePristineLegacyDualCamera() {
++        let id = ControlPresetLayout.pal3MobileDualCameraID
++        let controls = TouchControlsModel.shared
++        guard controls.layoutID == id else { return }
++        let legacy = ControlPreset(id: id, name: ControlPresetLayout.pal3MobileDualCameraName,
++                                   controls: ControlPresetLayout.pal3MobileControls(),
++                                   zones: ControlPresetLayout.pal3MobileDualCameraLegacyZones)
++        let oldControls = ControlPresetStore.layout(of: legacy, screen: nil)
++        let oldZones = ControlPresetStore.zones(of: legacy)
++        let zones = GestureZonesModel.shared
++        guard Self.matches(controls.controls, oldControls), Self.matches(zones.zones, oldZones),
++              let updated = store.preset(id) else {
++            log("legacy dual-camera migration skipped: active layout differs from the old built-in")
++            return
++        }
++
++        // Keep an interrupted write unsaved; assign the built-in ID only once
++        // both new arrays have reached their own atomic persistence files.
++        controls.layoutID = nil
++        controls.controls = ControlPresetStore.layout(of: updated, screen: Self.currentScreen())
++        zones.selected = nil
++        zones.zones = ControlPresetStore.zones(of: updated)
++        zones.saveImmediately()
++        controls.layoutID = id
++        log("migrated untouched legacy dual-camera layout")
++    }
++
++    /// Upgrade the retired simple mobile layout to the optimized two-camera layout.
++    /// If its controls were edited, keep those on screen as unsaved controls.
++    private func migrateRetiredPal3Layouts() {
++        guard PalIOSBuild.singleGame else { return }
++        let controls = TouchControlsModel.shared
++        let zones = GestureZonesModel.shared
++        if controls.layoutID == ControlPresetLayout.pal3MobileID {
++            let legacy = ControlPreset(id: ControlPresetLayout.pal3MobileID,
++                                       name: ControlPresetLayout.pal3MobileName,
++                                       controls: ControlPresetLayout.pal3MobileControls(),
++                                       zones: ControlPresetLayout.pal3MobileZones)
++            let oldControls = ControlPresetStore.layout(of: legacy, screen: nil)
++            let oldZones = ControlPresetStore.zones(of: legacy)
++            if Self.matches(controls.controls, oldControls), Self.matches(zones.zones, oldZones),
++               let updated = store.preset(ControlPresetLayout.pal3MobileDualCameraID) {
++                controls.controls = ControlPresetStore.layout(of: updated, screen: Self.currentScreen())
++                zones.zones = ControlPresetStore.zones(of: updated)
++                zones.saveImmediately()
++                controls.layoutID = updated.id
++                log("migrated retired simple mobile layout to optimized")
++            } else {
++                controls.layoutID = nil
++                log("retired mobile layout retained as unsaved controls")
++            }
++        }
++        if let id = controls.layoutID, !ControlPresetStore.isBuiltIn(id) {
++            controls.layoutID = nil
++            log("custom layout retained as unsaved controls; custom schemes are hidden in PAL3")
+         }
+     }
+ 
+     /// The controller built-in needs touch XInput; without it its buttons are inert.
+     private static var touchPad: Bool { MainActor.assumeIsolated { GamepadInput.touchEnabled } }
+ 
+-    /// What the layout menu lists.
++    /// PAL3 exposes only its optimized built-in layout; old custom layouts remain stored but hidden.
+     var available: [ControlPreset] {
+-        (Self.touchPad ? ControlPresetStore.builtIns : []) + store.user
++        if PalIOSBuild.singleGame { return Self.touchPad ? ControlPresetStore.builtIns : [] }
++        return (Self.touchPad ? ControlPresetStore.builtIns : []) + store.user
+     }
+ 
+-    var active: ControlPreset? { TouchControlsModel.shared.layoutID.flatMap { store.preset($0) } }
++    var active: ControlPreset? {
++        guard let id = TouchControlsModel.shared.layoutID else { return nil }
++        if PalIOSBuild.singleGame && !ControlPresetStore.isBuiltIn(id) { return nil }
++        return store.preset(id)
++    }
+ 
+     /// On-screen controls that no layout holds: switching away would lose them.
+     var currentIsUnsaved: Bool {
+@@ -453,10 +625,13 @@ final class ControlPresetsModel: ObservableObject {
+     func applyDefaultIfNeeded(screen: ControlPresetScreen) {
+         let m = TouchControlsModel.shared
+         guard m.needsDefaultLayout else { return }
+-        let apply = defaultPending && m.controls.isEmpty
++        let apply = (PalIOSBuild.singleGame || defaultPending) && m.controls.isEmpty
+         m.needsDefaultLayout = false
+         guard apply else { return }
+-        load(ControlPresetLayout.xboxID, screen: screen, reason: "new-user-default")
++        let id = PalIOSBuild.singleGame
++            ? ControlPresetLayout.pal3MobileDualCameraID
++            : ControlPresetLayout.xboxID
++        load(id, screen: screen, reason: "new-user-default")
+     }
+ 
+     /// Replace the on-screen layout with this one.
+@@ -469,7 +644,7 @@ final class ControlPresetsModel: ObservableObject {
+         GestureZonesModel.shared.selected = nil
+         GestureZonesModel.shared.zones = ControlPresetStore.zones(of: p)
+         m.layoutID = p.id
+-        log("loaded layout=\(ControlPresetStore.isBuiltIn(p.id) ? "xbox" : "custom") controls=\(controls.count) reason=\(reason)")
++        log("loaded layout=\(ControlPresetStore.isBuiltIn(p.id) ? "built-in" : "custom") controls=\(controls.count) reason=\(reason)")
+     }
+ 
+     /// Keep the unsaved on-screen controls as the next "Custom Layout N".
+@@ -516,7 +691,12 @@ final class ControlPresetsModel: ObservableObject {
+         log("deleted custom layout")
+         let m = TouchControlsModel.shared
+         if m.layoutID == id {
+-            if Self.touchPad { load(ControlPresetLayout.xboxID, screen: Self.currentScreen(), reason: "deleted") }
++            if Self.touchPad {
++                let fallback = PalIOSBuild.singleGame
++                    ? ControlPresetLayout.pal3MobileDualCameraID
++                    : ControlPresetLayout.xboxID
++                load(fallback, screen: Self.currentScreen(), reason: "deleted")
++            }
+             else { m.layoutID = nil }
+         }
+         return true
+@@ -574,13 +754,13 @@ struct ControlLayoutMenu: View {
+     var body: some View {
+         Group {
+             if style == .row {
+-                LabeledContent("Controller layout") { menu }
++                LabeledContent(PalIOSBuild.singleGame ? "PAL3 触控布局" : "Controller layout") { menu }
+             } else {
+                 menu
+             }
+         }
+         .alert("Keep the current controls?", isPresented: shown($pending)) {
+-            if !presets.readOnly {
++            if !presets.readOnly && !PalIOSBuild.singleGame {
+                 Button("Keep as \u{201C}\(presets.store.nextCustomName())\u{201D}") {
+                     let choice = pending
+                     pending = nil
+@@ -608,7 +788,7 @@ struct ControlLayoutMenu: View {
+ 
+     private var menu: some View {
+         Menu {
+-            Section("Controller layout") {
++            Section(PalIOSBuild.singleGame ? "PAL3 触控布局" : "Controller layout") {
+                 ForEach(presets.available) { p in
+                     Button { request(.load(p.id)) } label: {
+                         if m.layoutID == p.id { Label(p.name, systemImage: "checkmark") }
+@@ -617,10 +797,10 @@ struct ControlLayoutMenu: View {
+                     }
+                 }
+             }
+-            if !presets.readOnly {
++            if !presets.readOnly && !PalIOSBuild.singleGame {
+                 Button("Create new layout", systemImage: "plus") { request(.create) }
+             }
+-            if let a = presets.active, !ControlPresetStore.isBuiltIn(a.id), !presets.readOnly {
++            if !PalIOSBuild.singleGame, let a = presets.active, !ControlPresetStore.isBuiltIn(a.id), !presets.readOnly {
+                 Button("Delete \u{201C}\(a.name)\u{201D}", systemImage: "trash", role: .destructive) {
+                     confirmDelete = a
+                 }
+diff --git a/app/Madeira/en.lproj/InfoPlist.strings b/app/Madeira/en.lproj/InfoPlist.strings
+new file mode 100644
+index 0000000..b5cc7c4
+--- /dev/null
++++ b/app/Madeira/en.lproj/InfoPlist.strings
+@@ -0,0 +1,2 @@
++"CFBundleDisplayName" = "Pal3";
++"CFBundleName" = "Pal3";
+diff --git a/app/Madeira/licenses/LICENSE-MADEIRA-EXCEPTION.txt b/app/Madeira/licenses/LICENSE-MADEIRA-EXCEPTION.txt
+new file mode 100644
+index 0000000..5eac352
+--- /dev/null
++++ b/app/Madeira/licenses/LICENSE-MADEIRA-EXCEPTION.txt
+@@ -0,0 +1,71 @@
++# Additional permission for the Apple Metal Shader Converter (GPL-3.0 section 7)
++
++Prepared 2026-09-16 for review. NOT IN EFFECT until the copyright
++holder completes the adoption line below. Distribution begins with the first
++push to a public remote, not with a release tag, so the line must be
++completed BEFORE any public push (the repository's `.githooks/pre-push`
++refuses a remote push while this file is a draft; enable it with
++`git config core.hooksPath .githooks`). Every copy of this text in the
++forks and the runtime follows this adoption. See "Scope and authority" for
++what it can and cannot cover.
++
++Adopted on: 2026-09-24
++By: Will Faust
++
++Madeira is licensed under the GNU General Public License, version 3 or (at
++your option) any later version (see `COPYING`). The following additional
++permission applies to the parts of Madeira whose copyright is held by the
++Madeira authors (see "Scope and authority"):
++
++### Madeira Converter Exception, version 1 (of 2026-09-16; in effect from the adoption date above)
++
++Additional permission under GNU GPL version 3 section 7.
++
++If you modify this Program, or any covered work, by linking or combining it
++with the Apple Metal Shader Converter dynamic library
++(libmetalirconverter.dylib, in any version) or with Apple's Metal,
++Foundation, CoreGraphics, QuartzCore, UIKit, AppKit and related system
++frameworks, or with modified versions of those libraries, the licensors of
++this Program grant you additional permission to convey the resulting work.
++Corresponding Source for a non-source form of such a combination shall
++include the source code for the parts of the Program used in the
++combination, but need not include the source code of those Apple libraries.
++This permission does not extend to those libraries, which remain subject to
++Apple's own licence terms. You may remove this additional permission from
++copies you convey, as GPL-3.0 section 7 allows.
++
++## Scope and authority
++
++An additional permission can be attached only by the copyright holder of
++the code it covers. It therefore covers, and only covers:
++
++- the Madeira application and tooling in this repository (all commits are
++  by the Madeira author; contributions are accepted under `CONTRIBUTING.md`,
++  which from this date includes this permission);
++- the native Direct3D 12 runtime in `research/madeira-d3d12` (same author;
++  its own `LICENSE` file carries the same text);
++- the Madeira-authored modifications in the FEX and DXMT forks and in the
++  rpmalloc fork under FEX/External (commits by Will Faust), whose
++  `LICENSE-MADEIRA.md` files reproduce this permission in full. Upstream
++  FEX and DXMT code is MIT and upstream rpmalloc is 0BSD; Ryan Houdek's
++  rpmalloc commits are 0BSD; none needs an exception.
++
++It does NOT cover, and nothing here changes:
++
++- upstream Wine code. The Wine fork was relicensed from LGPL-2.1-or-later
++  to GPL-3.0-or-later under LGPL section 3, which is irreversible for that
++  copy and makes the Wine authors' code GPL-only in that tree; no exception
++  can be attached to it by anyone but them. The path being prepared is an
++  LGPL branch built from the upstream wine-11.4 baseline with the
++  Madeira-authored patches reapplied under LGPL-2.1-or-later, documented in
++  `docs/wine-lgpl-provenance.md`;
++- the Apple libraries themselves. The converter library is tracked in this
++  repository (whether that co-location, or the built app, forms a combined
++  work with the GPL code is a question for the legal review, not settled by
++  this file) and it is distributed only under Apple's agreement
++  (`app/Madeira/d3d12/METAL-SHADER-CONVERTER-AGREEMENT.txt`, section 2.B:
++  distribution "for the sole purpose of shader conversion").
++
++This file is a licensing statement by the copyright holder, not legal
++advice; the assembled application must be reviewed before public release
++(see `docs/LICENSING.md`).
+diff --git a/app/Madeira/licenses/LICENSE-MADEIRA-GPL-3.0.txt b/app/Madeira/licenses/LICENSE-MADEIRA-GPL-3.0.txt
+new file mode 100644
+index 0000000..2a00065
+--- /dev/null
++++ b/app/Madeira/licenses/LICENSE-MADEIRA-GPL-3.0.txt
+@@ -0,0 +1,674 @@
++                    GNU GENERAL PUBLIC LICENSE
++                       Version 3, 29 June 2007
++
++ Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
++ Everyone is permitted to copy and distribute verbatim copies
++ of this license document, but changing it is not allowed.
++
++                            Preamble
++
++  The GNU General Public License is a free, copyleft license for
++software and other kinds of works.
++
++  The licenses for most software and other practical works are designed
++to take away your freedom to share and change the works.  By contrast,
++the GNU General Public License is intended to guarantee your freedom to
++share and change all versions of a program--to make sure it remains free
++software for all its users.  We, the Free Software Foundation, use the
++GNU General Public License for most of our software; it applies also to
++any other work released this way by its authors.  You can apply it to
++your programs, too.
++
++  When we speak of free software, we are referring to freedom, not
++price.  Our General Public Licenses are designed to make sure that you
++have the freedom to distribute copies of free software (and charge for
++them if you wish), that you receive source code or can get it if you
++want it, that you can change the software or use pieces of it in new
++free programs, and that you know you can do these things.
++
++  To protect your rights, we need to prevent others from denying you
++these rights or asking you to surrender the rights.  Therefore, you have
++certain responsibilities if you distribute copies of the software, or if
++you modify it: responsibilities to respect the freedom of others.
++
++  For example, if you distribute copies of such a program, whether
++gratis or for a fee, you must pass on to the recipients the same
++freedoms that you received.  You must make sure that they, too, receive
++or can get the source code.  And you must show them these terms so they
++know their rights.
++
++  Developers that use the GNU GPL protect your rights with two steps:
++(1) assert copyright on the software, and (2) offer you this License
++giving you legal permission to copy, distribute and/or modify it.
++
++  For the developers' and authors' protection, the GPL clearly explains
++that there is no warranty for this free software.  For both users' and
++authors' sake, the GPL requires that modified versions be marked as
++changed, so that their problems will not be attributed erroneously to
++authors of previous versions.
++
++  Some devices are designed to deny users access to install or run
++modified versions of the software inside them, although the manufacturer
++can do so.  This is fundamentally incompatible with the aim of
++protecting users' freedom to change the software.  The systematic
++pattern of such abuse occurs in the area of products for individuals to
++use, which is precisely where it is most unacceptable.  Therefore, we
++have designed this version of the GPL to prohibit the practice for those
++products.  If such problems arise substantially in other domains, we
++stand ready to extend this provision to those domains in future versions
++of the GPL, as needed to protect the freedom of users.
++
++  Finally, every program is threatened constantly by software patents.
++States should not allow patents to restrict development and use of
++software on general-purpose computers, but in those that do, we wish to
++avoid the special danger that patents applied to a free program could
++make it effectively proprietary.  To prevent this, the GPL assures that
++patents cannot be used to render the program non-free.
++
++  The precise terms and conditions for copying, distribution and
++modification follow.
++
++                       TERMS AND CONDITIONS
++
++  0. Definitions.
++
++  "This License" refers to version 3 of the GNU General Public License.
++
++  "Copyright" also means copyright-like laws that apply to other kinds of
++works, such as semiconductor masks.
++
++  "The Program" refers to any copyrightable work licensed under this
++License.  Each licensee is addressed as "you".  "Licensees" and
++"recipients" may be individuals or organizations.
++
++  To "modify" a work means to copy from or adapt all or part of the work
++in a fashion requiring copyright permission, other than the making of an
++exact copy.  The resulting work is called a "modified version" of the
++earlier work or a work "based on" the earlier work.
++
++  A "covered work" means either the unmodified Program or a work based
++on the Program.
++
++  To "propagate" a work means to do anything with it that, without
++permission, would make you directly or secondarily liable for
++infringement under applicable copyright law, except executing it on a
++computer or modifying a private copy.  Propagation includes copying,
++distribution (with or without modification), making available to the
++public, and in some countries other activities as well.
++
++  To "convey" a work means any kind of propagation that enables other
++parties to make or receive copies.  Mere interaction with a user through
++a computer network, with no transfer of a copy, is not conveying.
++
++  An interactive user interface displays "Appropriate Legal Notices"
++to the extent that it includes a convenient and prominently visible
++feature that (1) displays an appropriate copyright notice, and (2)
++tells the user that there is no warranty for the work (except to the
++extent that warranties are provided), that licensees may convey the
++work under this License, and how to view a copy of this License.  If
++the interface presents a list of user commands or options, such as a
++menu, a prominent item in the list meets this criterion.
++
++  1. Source Code.
++
++  The "source code" for a work means the preferred form of the work
++for making modifications to it.  "Object code" means any non-source
++form of a work.
++
++  A "Standard Interface" means an interface that either is an official
++standard defined by a recognized standards body, or, in the case of
++interfaces specified for a particular programming language, one that
++is widely used among developers working in that language.
++
++  The "System Libraries" of an executable work include anything, other
++than the work as a whole, that (a) is included in the normal form of
++packaging a Major Component, but which is not part of that Major
++Component, and (b) serves only to enable use of the work with that
++Major Component, or to implement a Standard Interface for which an
++implementation is available to the public in source code form.  A
++"Major Component", in this context, means a major essential component
++(kernel, window system, and so on) of the specific operating system
++(if any) on which the executable work runs, or a compiler used to
++produce the work, or an object code interpreter used to run it.
++
++  The "Corresponding Source" for a work in object code form means all
++the source code needed to generate, install, and (for an executable
++work) run the object code and to modify the work, including scripts to
++control those activities.  However, it does not include the work's
++System Libraries, or general-purpose tools or generally available free
++programs which are used unmodified in performing those activities but
++which are not part of the work.  For example, Corresponding Source
++includes interface definition files associated with source files for
++the work, and the source code for shared libraries and dynamically
++linked subprograms that the work is specifically designed to require,
++such as by intimate data communication or control flow between those
++subprograms and other parts of the work.
++
++  The Corresponding Source need not include anything that users
++can regenerate automatically from other parts of the Corresponding
++Source.
++
++  The Corresponding Source for a work in source code form is that
++same work.
++
++  2. Basic Permissions.
++
++  All rights granted under this License are granted for the term of
++copyright on the Program, and are irrevocable provided the stated
++conditions are met.  This License explicitly affirms your unlimited
++permission to run the unmodified Program.  The output from running a
++covered work is covered by this License only if the output, given its
++content, constitutes a covered work.  This License acknowledges your
++rights of fair use or other equivalent, as provided by copyright law.
++
++  You may make, run and propagate covered works that you do not
++convey, without conditions so long as your license otherwise remains
++in force.  You may convey covered works to others for the sole purpose
++of having them make modifications exclusively for you, or provide you
++with facilities for running those works, provided that you comply with
++the terms of this License in conveying all material for which you do
++not control copyright.  Those thus making or running the covered works
++for you must do so exclusively on your behalf, under your direction
++and control, on terms that prohibit them from making any copies of
++your copyrighted material outside their relationship with you.
++
++  Conveying under any other circumstances is permitted solely under
++the conditions stated below.  Sublicensing is not allowed; section 10
++makes it unnecessary.
++
++  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
++
++  No covered work shall be deemed part of an effective technological
++measure under any applicable law fulfilling obligations under article
++11 of the WIPO copyright treaty adopted on 20 December 1996, or
++similar laws prohibiting or restricting circumvention of such
++measures.
++
++  When you convey a covered work, you waive any legal power to forbid
++circumvention of technological measures to the extent such circumvention
++is effected by exercising rights under this License with respect to
++the covered work, and you disclaim any intention to limit operation or
++modification of the work as a means of enforcing, against the work's
++users, your or third parties' legal rights to forbid circumvention of
++technological measures.
++
++  4. Conveying Verbatim Copies.
++
++  You may convey verbatim copies of the Program's source code as you
++receive it, in any medium, provided that you conspicuously and
++appropriately publish on each copy an appropriate copyright notice;
++keep intact all notices stating that this License and any
++non-permissive terms added in accord with section 7 apply to the code;
++keep intact all notices of the absence of any warranty; and give all
++recipients a copy of this License along with the Program.
++
++  You may charge any price or no price for each copy that you convey,
++and you may offer support or warranty protection for a fee.
++
++  5. Conveying Modified Source Versions.
++
++  You may convey a work based on the Program, or the modifications to
++produce it from the Program, in the form of source code under the
++terms of section 4, provided that you also meet all of these conditions:
++
++    a) The work must carry prominent notices stating that you modified
++    it, and giving a relevant date.
++
++    b) The work must carry prominent notices stating that it is
++    released under this License and any conditions added under section
++    7.  This requirement modifies the requirement in section 4 to
++    "keep intact all notices".
++
++    c) You must license the entire work, as a whole, under this
++    License to anyone who comes into possession of a copy.  This
++    License will therefore apply, along with any applicable section 7
++    additional terms, to the whole of the work, and all its parts,
++    regardless of how they are packaged.  This License gives no
++    permission to license the work in any other way, but it does not
++    invalidate such permission if you have separately received it.
++
++    d) If the work has interactive user interfaces, each must display
++    Appropriate Legal Notices; however, if the Program has interactive
++    interfaces that do not display Appropriate Legal Notices, your
++    work need not make them do so.
++
++  A compilation of a covered work with other separate and independent
++works, which are not by their nature extensions of the covered work,
++and which are not combined with it such as to form a larger program,
++in or on a volume of a storage or distribution medium, is called an
++"aggregate" if the compilation and its resulting copyright are not
++used to limit the access or legal rights of the compilation's users
++beyond what the individual works permit.  Inclusion of a covered work
++in an aggregate does not cause this License to apply to the other
++parts of the aggregate.
++
++  6. Conveying Non-Source Forms.
++
++  You may convey a covered work in object code form under the terms
++of sections 4 and 5, provided that you also convey the
++machine-readable Corresponding Source under the terms of this License,
++in one of these ways:
++
++    a) Convey the object code in, or embodied in, a physical product
++    (including a physical distribution medium), accompanied by the
++    Corresponding Source fixed on a durable physical medium
++    customarily used for software interchange.
++
++    b) Convey the object code in, or embodied in, a physical product
++    (including a physical distribution medium), accompanied by a
++    written offer, valid for at least three years and valid for as
++    long as you offer spare parts or customer support for that product
++    model, to give anyone who possesses the object code either (1) a
++    copy of the Corresponding Source for all the software in the
++    product that is covered by this License, on a durable physical
++    medium customarily used for software interchange, for a price no
++    more than your reasonable cost of physically performing this
++    conveying of source, or (2) access to copy the
++    Corresponding Source from a network server at no charge.
++
++    c) Convey individual copies of the object code with a copy of the
++    written offer to provide the Corresponding Source.  This
++    alternative is allowed only occasionally and noncommercially, and
++    only if you received the object code with such an offer, in accord
++    with subsection 6b.
++
++    d) Convey the object code by offering access from a designated
++    place (gratis or for a charge), and offer equivalent access to the
++    Corresponding Source in the same way through the same place at no
++    further charge.  You need not require recipients to copy the
++    Corresponding Source along with the object code.  If the place to
++    copy the object code is a network server, the Corresponding Source
++    may be on a different server (operated by you or a third party)
++    that supports equivalent copying facilities, provided you maintain
++    clear directions next to the object code saying where to find the
++    Corresponding Source.  Regardless of what server hosts the
++    Corresponding Source, you remain obligated to ensure that it is
++    available for as long as needed to satisfy these requirements.
++
++    e) Convey the object code using peer-to-peer transmission, provided
++    you inform other peers where the object code and Corresponding
++    Source of the work are being offered to the general public at no
++    charge under subsection 6d.
++
++  A separable portion of the object code, whose source code is excluded
++from the Corresponding Source as a System Library, need not be
++included in conveying the object code work.
++
++  A "User Product" is either (1) a "consumer product", which means any
++tangible personal property which is normally used for personal, family,
++or household purposes, or (2) anything designed or sold for incorporation
++into a dwelling.  In determining whether a product is a consumer product,
++doubtful cases shall be resolved in favor of coverage.  For a particular
++product received by a particular user, "normally used" refers to a
++typical or common use of that class of product, regardless of the status
++of the particular user or of the way in which the particular user
++actually uses, or expects or is expected to use, the product.  A product
++is a consumer product regardless of whether the product has substantial
++commercial, industrial or non-consumer uses, unless such uses represent
++the only significant mode of use of the product.
++
++  "Installation Information" for a User Product means any methods,
++procedures, authorization keys, or other information required to install
++and execute modified versions of a covered work in that User Product from
++a modified version of its Corresponding Source.  The information must
++suffice to ensure that the continued functioning of the modified object
++code is in no case prevented or interfered with solely because
++modification has been made.
++
++  If you convey an object code work under this section in, or with, or
++specifically for use in, a User Product, and the conveying occurs as
++part of a transaction in which the right of possession and use of the
++User Product is transferred to the recipient in perpetuity or for a
++fixed term (regardless of how the transaction is characterized), the
++Corresponding Source conveyed under this section must be accompanied
++by the Installation Information.  But this requirement does not apply
++if neither you nor any third party retains the ability to install
++modified object code on the User Product (for example, the work has
++been installed in ROM).
++
++  The requirement to provide Installation Information does not include a
++requirement to continue to provide support service, warranty, or updates
++for a work that has been modified or installed by the recipient, or for
++the User Product in which it has been modified or installed.  Access to a
++network may be denied when the modification itself materially and
++adversely affects the operation of the network or violates the rules and
++protocols for communication across the network.
++
++  Corresponding Source conveyed, and Installation Information provided,
++in accord with this section must be in a format that is publicly
++documented (and with an implementation available to the public in
++source code form), and must require no special password or key for
++unpacking, reading or copying.
++
++  7. Additional Terms.
++
++  "Additional permissions" are terms that supplement the terms of this
++License by making exceptions from one or more of its conditions.
++Additional permissions that are applicable to the entire Program shall
++be treated as though they were included in this License, to the extent
++that they are valid under applicable law.  If additional permissions
++apply only to part of the Program, that part may be used separately
++under those permissions, but the entire Program remains governed by
++this License without regard to the additional permissions.
++
++  When you convey a copy of a covered work, you may at your option
++remove any additional permissions from that copy, or from any part of
++it.  (Additional permissions may be written to require their own
++removal in certain cases when you modify the work.)  You may place
++additional permissions on material, added by you to a covered work,
++for which you have or can give appropriate copyright permission.
++
++  Notwithstanding any other provision of this License, for material you
++add to a covered work, you may (if authorized by the copyright holders of
++that material) supplement the terms of this License with terms:
++
++    a) Disclaiming warranty or limiting liability differently from the
++    terms of sections 15 and 16 of this License; or
++
++    b) Requiring preservation of specified reasonable legal notices or
++    author attributions in that material or in the Appropriate Legal
++    Notices displayed by works containing it; or
++
++    c) Prohibiting misrepresentation of the origin of that material, or
++    requiring that modified versions of such material be marked in
++    reasonable ways as different from the original version; or
++
++    d) Limiting the use for publicity purposes of names of licensors or
++    authors of the material; or
++
++    e) Declining to grant rights under trademark law for use of some
++    trade names, trademarks, or service marks; or
++
++    f) Requiring indemnification of licensors and authors of that
++    material by anyone who conveys the material (or modified versions of
++    it) with contractual assumptions of liability to the recipient, for
++    any liability that these contractual assumptions directly impose on
++    those licensors and authors.
++
++  All other non-permissive additional terms are considered "further
++restrictions" within the meaning of section 10.  If the Program as you
++received it, or any part of it, contains a notice stating that it is
++governed by this License along with a term that is a further
++restriction, you may remove that term.  If a license document contains
++a further restriction but permits relicensing or conveying under this
++License, you may add to a covered work material governed by the terms
++of that license document, provided that the further restriction does
++not survive such relicensing or conveying.
++
++  If you add terms to a covered work in accord with this section, you
++must place, in the relevant source files, a statement of the
++additional terms that apply to those files, or a notice indicating
++where to find the applicable terms.
++
++  Additional terms, permissive or non-permissive, may be stated in the
++form of a separately written license, or stated as exceptions;
++the above requirements apply either way.
++
++  8. Termination.
++
++  You may not propagate or modify a covered work except as expressly
++provided under this License.  Any attempt otherwise to propagate or
++modify it is void, and will automatically terminate your rights under
++this License (including any patent licenses granted under the third
++paragraph of section 11).
++
++  However, if you cease all violation of this License, then your
++license from a particular copyright holder is reinstated (a)
++provisionally, unless and until the copyright holder explicitly and
++finally terminates your license, and (b) permanently, if the copyright
++holder fails to notify you of the violation by some reasonable means
++prior to 60 days after the cessation.
++
++  Moreover, your license from a particular copyright holder is
++reinstated permanently if the copyright holder notifies you of the
++violation by some reasonable means, this is the first time you have
++received notice of violation of this License (for any work) from that
++copyright holder, and you cure the violation prior to 30 days after
++your receipt of the notice.
++
++  Termination of your rights under this section does not terminate the
++licenses of parties who have received copies or rights from you under
++this License.  If your rights have been terminated and not permanently
++reinstated, you do not qualify to receive new licenses for the same
++material under section 10.
++
++  9. Acceptance Not Required for Having Copies.
++
++  You are not required to accept this License in order to receive or
++run a copy of the Program.  Ancillary propagation of a covered work
++occurring solely as a consequence of using peer-to-peer transmission
++to receive a copy likewise does not require acceptance.  However,
++nothing other than this License grants you permission to propagate or
++modify any covered work.  These actions infringe copyright if you do
++not accept this License.  Therefore, by modifying or propagating a
++covered work, you indicate your acceptance of this License to do so.
++
++  10. Automatic Licensing of Downstream Recipients.
++
++  Each time you convey a covered work, the recipient automatically
++receives a license from the original licensors, to run, modify and
++propagate that work, subject to this License.  You are not responsible
++for enforcing compliance by third parties with this License.
++
++  An "entity transaction" is a transaction transferring control of an
++organization, or substantially all assets of one, or subdividing an
++organization, or merging organizations.  If propagation of a covered
++work results from an entity transaction, each party to that
++transaction who receives a copy of the work also receives whatever
++licenses to the work the party's predecessor in interest had or could
++give under the previous paragraph, plus a right to possession of the
++Corresponding Source of the work from the predecessor in interest, if
++the predecessor has it or can get it with reasonable efforts.
++
++  You may not impose any further restrictions on the exercise of the
++rights granted or affirmed under this License.  For example, you may
++not impose a license fee, royalty, or other charge for exercise of
++rights granted under this License, and you may not initiate litigation
++(including a cross-claim or counterclaim in a lawsuit) alleging that
++any patent claim is infringed by making, using, selling, offering for
++sale, or importing the Program or any portion of it.
++
++  11. Patents.
++
++  A "contributor" is a copyright holder who authorizes use under this
++License of the Program or a work on which the Program is based.  The
++work thus licensed is called the contributor's "contributor version".
++
++  A contributor's "essential patent claims" are all patent claims
++owned or controlled by the contributor, whether already acquired or
++hereafter acquired, that would be infringed by some manner, permitted
++by this License, of making, using, or selling its contributor version,
++but do not include claims that would be infringed only as a
++consequence of further modification of the contributor version.  For
++purposes of this definition, "control" includes the right to grant
++patent sublicenses in a manner consistent with the requirements of
++this License.
++
++  Each contributor grants you a non-exclusive, worldwide, royalty-free
++patent license under the contributor's essential patent claims, to
++make, use, sell, offer for sale, import and otherwise run, modify and
++propagate the contents of its contributor version.
++
++  In the following three paragraphs, a "patent license" is any express
++agreement or commitment, however denominated, not to enforce a patent
++(such as an express permission to practice a patent or covenant not to
++sue for patent infringement).  To "grant" such a patent license to a
++party means to make such an agreement or commitment not to enforce a
++patent against the party.
++
++  If you convey a covered work, knowingly relying on a patent license,
++and the Corresponding Source of the work is not available for anyone
++to copy, free of charge and under the terms of this License, through a
++publicly available network server or other readily accessible means,
++then you must either (1) cause the Corresponding Source to be so
++available, or (2) arrange to deprive yourself of the benefit of the
++patent license for this particular work, or (3) arrange, in a manner
++consistent with the requirements of this License, to extend the patent
++license to downstream recipients.  "Knowingly relying" means you have
++actual knowledge that, but for the patent license, your conveying the
++covered work in a country, or your recipient's use of the covered work
++in a country, would infringe one or more identifiable patents in that
++country that you have reason to believe are valid.
++
++  If, pursuant to or in connection with a single transaction or
++arrangement, you convey, or propagate by procuring conveyance of, a
++covered work, and grant a patent license to some of the parties
++receiving the covered work authorizing them to use, propagate, modify
++or convey a specific copy of the covered work, then the patent license
++you grant is automatically extended to all recipients of the covered
++work and works based on it.
++
++  A patent license is "discriminatory" if it does not include within
++the scope of its coverage, prohibits the exercise of, or is
++conditioned on the non-exercise of one or more of the rights that are
++specifically granted under this License.  You may not convey a covered
++work if you are a party to an arrangement with a third party that is
++in the business of distributing software, under which you make payment
++to the third party based on the extent of your activity of conveying
++the work, and under which the third party grants, to any of the
++parties who would receive the covered work from you, a discriminatory
++patent license (a) in connection with copies of the covered work
++conveyed by you (or copies made from those copies), or (b) primarily
++for and in connection with specific products or compilations that
++contain the covered work, unless you entered into that arrangement,
++or that patent license was granted, prior to 28 March 2007.
++
++  Nothing in this License shall be construed as excluding or limiting
++any implied license or other defenses to infringement that may
++otherwise be available to you under applicable patent law.
++
++  12. No Surrender of Others' Freedom.
++
++  If conditions are imposed on you (whether by court order, agreement or
++otherwise) that contradict the conditions of this License, they do not
++excuse you from the conditions of this License.  If you cannot convey a
++covered work so as to satisfy simultaneously your obligations under this
++License and any other pertinent obligations, then as a consequence you may
++not convey it at all.  For example, if you agree to terms that obligate you
++to collect a royalty for further conveying from those to whom you convey
++the Program, the only way you could satisfy both those terms and this
++License would be to refrain entirely from conveying the Program.
++
++  13. Use with the GNU Affero General Public License.
++
++  Notwithstanding any other provision of this License, you have
++permission to link or combine any covered work with a work licensed
++under version 3 of the GNU Affero General Public License into a single
++combined work, and to convey the resulting work.  The terms of this
++License will continue to apply to the part which is the covered work,
++but the special requirements of the GNU Affero General Public License,
++section 13, concerning interaction through a network will apply to the
++combination as such.
++
++  14. Revised Versions of this License.
++
++  The Free Software Foundation may publish revised and/or new versions of
++the GNU General Public License from time to time.  Such new versions will
++be similar in spirit to the present version, but may differ in detail to
++address new problems or concerns.
++
++  Each version is given a distinguishing version number.  If the
++Program specifies that a certain numbered version of the GNU General
++Public License "or any later version" applies to it, you have the
++option of following the terms and conditions either of that numbered
++version or of any later version published by the Free Software
++Foundation.  If the Program does not specify a version number of the
++GNU General Public License, you may choose any version ever published
++by the Free Software Foundation.
++
++  If the Program specifies that a proxy can decide which future
++versions of the GNU General Public License can be used, that proxy's
++public statement of acceptance of a version permanently authorizes you
++to choose that version for the Program.
++
++  Later license versions may give you additional or different
++permissions.  However, no additional obligations are imposed on any
++author or copyright holder as a result of your choosing to follow a
++later version.
++
++  15. Disclaimer of Warranty.
++
++  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
++APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
++HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
++OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
++THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
++IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
++ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
++
++  16. Limitation of Liability.
++
++  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
++WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
++THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
++GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
++USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
++DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
++PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
++EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
++SUCH DAMAGES.
++
++  17. Interpretation of Sections 15 and 16.
++
++  If the disclaimer of warranty and limitation of liability provided
++above cannot be given local legal effect according to their terms,
++reviewing courts shall apply local law that most closely approximates
++an absolute waiver of all civil liability in connection with the
++Program, unless a warranty or assumption of liability accompanies a
++copy of the Program in return for a fee.
++
++                     END OF TERMS AND CONDITIONS
++
++            How to Apply These Terms to Your New Programs
++
++  If you develop a new program, and you want it to be of the greatest
++possible use to the public, the best way to achieve this is to make it
++free software which everyone can redistribute and change under these terms.
++
++  To do so, attach the following notices to the program.  It is safest
++to attach them to the start of each source file to most effectively
++state the exclusion of warranty; and each file should have at least
++the "copyright" line and a pointer to where the full notice is found.
++
++    <one line to give the program's name and a brief idea of what it does.>
++    Copyright (C) <year>  <name of author>
++
++    This program is free software: you can redistribute it and/or modify
++    it under the terms of the GNU General Public License as published by
++    the Free Software Foundation, either version 3 of the License, or
++    (at your option) any later version.
++
++    This program is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++    GNU General Public License for more details.
++
++    You should have received a copy of the GNU General Public License
++    along with this program.  If not, see <https://www.gnu.org/licenses/>.
++
++Also add information on how to contact you by electronic and paper mail.
++
++  If the program does terminal interaction, make it output a short
++notice like this when it starts in an interactive mode:
++
++    <program>  Copyright (C) <year>  <name of author>
++    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
++    This is free software, and you are welcome to redistribute it
++    under certain conditions; type `show c' for details.
++
++The hypothetical commands `show w' and `show c' should show the appropriate
++parts of the General Public License.  Of course, your program's commands
++might be different; for a GUI interface, you would use an "about box".
++
++  You should also get your employer (if you work as a programmer) or school,
++if any, to sign a "copyright disclaimer" for the program, if necessary.
++For more information on this, and how to apply and follow the GNU GPL, see
++<https://www.gnu.org/licenses/>.
++
++  The GNU General Public License does not permit incorporating your program
++into proprietary programs.  If your program is a subroutine library, you
++may consider it more useful to permit linking proprietary applications with
++the library.  If this is what you want to do, use the GNU Lesser General
++Public License instead of this License.  But first, please read
++<https://www.gnu.org/philosophy/why-not-lgpl.html>.
+diff --git a/app/Madeira/zh-Hans.lproj/InfoPlist.strings b/app/Madeira/zh-Hans.lproj/InfoPlist.strings
+new file mode 100644
+index 0000000..fc1ffa3
+--- /dev/null
++++ b/app/Madeira/zh-Hans.lproj/InfoPlist.strings
+@@ -0,0 +1,2 @@
++"CFBundleDisplayName" = "仙剑奇侠传3";
++"CFBundleName" = "仙剑奇侠传3";

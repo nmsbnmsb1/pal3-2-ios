@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "families": [
+        "NSimSun",
+        "SimSun"
+      ],
+      "file": "simsun.ttc",
+      "sha256": "ca2a6662eb28f02e80bcde33f3dfdd8dbf7369feae36f326b3661e2d9f84f865",
+      "size": 18214352,
+      "source": "https://fs.microsoft.com/fs/windows/fonts/2756728883",
+      "versions": [
+        "Version 5.15"
+      ]
+    }
+  ],
+  "source_catalog": "https://fs.microsoft.com/fs/windows/fontset-2017-04.json"
+}

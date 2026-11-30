@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "zhangboyang-PAL3patch/PAL3.dll",
+      "sha256": "ca26da00f7081ca05b9698de55d86949fd97e92a0627e0854b291eb503fe3545",
+      "size": 20480,
+      "target": "PAL3.dll"
+    },
+    {
+      "path": "zhangboyang-PAL3patch/PAL3patch.conf",
+      "sha256": "06e4205dfbced86bececf3f3e540ff20a024e2b7598b2f39a8ea7b8d416de2a7",
+      "size": 26875,
+      "target": "PAL3patch.conf"
+    },
+    {
+      "path": "zhangboyang-PAL3patch/PAL3patch.dll",
+      "sha256": "242ae1786f99e8c61bf6c8449d91ab5f30e5f81e4d602cdadb8388e26c46c385",
+      "size": 1560576,
+      "target": "PAL3patch.dll"
+    },
+    {
+      "path": "zhangboyang-PAL3patch/config.ini",
+      "sha256": "7741f1d3eabc4c30d587f225547cf55a7914884dba0beeb839e79380700ec3c7",
+      "size": 151,
+      "target": "config.ini"
+    }
+  ],
+  "mode": "support-only",
+  "requires_external_executable": true,
+  "source_bytes": 1608082,
+  "source_file_count": 4
+}

@@ -1,0 +1,250 @@
+--- a/build/ffmpeg/build.sh
++++ b/build/ffmpeg/build.sh
+@@ -65,7 +65,7 @@
+ done
+ 
+ SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+-JOBS=$(sysctl -n hw.ncpu)
++JOBS=${JOBS:-$(sysctl -n hw.ncpu)}
+ 
+ # ------------------------------------------------------------------ verify
+ mkdir -p "$OBJ_DIR"
+@@ -91,20 +91,21 @@
+ # ------------------------------------------------------------------ configure
+ HOSTFLAGS="-arch arm64 -isysroot $SDK -miphoneos-version-min=17.0"
+ CONFIG_ARGS=(
+-    --prefix="$PREFIX"
++    --prefix=/
+     --enable-cross-compile
+     --arch=aarch64
+     --cpu=generic
+     --target-os=darwin
+     --sysroot="$SDK"
+-    --cc="$(xcrun -sdk iphoneos -f clang)"
+-    --cxx="$(xcrun -sdk iphoneos -f clang++)"
++    --cc=./clang
++    --cxx=./clang++
+     --ar="$(xcrun -sdk iphoneos -f ar)"
+     --ranlib="$(xcrun -sdk iphoneos -f ranlib)"
+     --nm="$(xcrun -sdk iphoneos -f nm) -g"
+     --strip="$(xcrun -sdk iphoneos -f strip)"
+     "--extra-cflags=$HOSTFLAGS -fno-stack-protector -fvisibility=hidden -O2"
+     "--extra-ldflags=$HOSTFLAGS"
++    --disable-autodetect
+     --disable-gpl
+     --disable-nonfree
+     --disable-version3
+@@ -158,7 +159,10 @@
+     # A reconfigure over an old tree keeps stale objects of components that
+     # are now disabled; start clean.
+     [ ! -f Makefile ] || make distclean >/dev/null 2>&1 || true
+-    "$SRC/configure" "${CONFIG_ARGS[@]}" > "$OBJ_DIR/configure.log" 2>&1 \
++    ln -sfn "$SRC" src
++    ln -sfn "$PAL3_NATIVE_COMPILER" clang
++    ln -sfn "$PAL3_NATIVE_COMPILER" clang++
++    TMPDIR=. TMP=. TEMP=. ./src/configure "${CONFIG_ARGS[@]}" > "$OBJ_DIR/configure.log" 2>&1 \
+         || { echo "configure failed; see $OBJ_DIR/configure.log" >&2; exit 1; }
+     printf '%s' "$WANT_STAMP" > "$STAMP"
+ fi
+@@ -167,7 +171,9 @@
+ echo "=== building ==="
+ cd "$BUILD"
+ make -j"$JOBS" > "$OBJ_DIR/make.log" 2>&1 || { echo "make failed; see $OBJ_DIR/make.log" >&2; exit 1; }
+-make install >> "$OBJ_DIR/make.log" 2>&1
++make install DESTDIR=stage >> "$OBJ_DIR/make.log" 2>&1
++mkdir -p "$PREFIX"
++cp -R stage/include stage/lib "$PREFIX/"
+ 
+ # ------------------------------------------------------------------ install
+ # The app target links these four from app/Madeira/ (ignored, like
+--- a/build/dxmt-ios/build.sh
++++ b/build/dxmt-ios/build.sh
+@@ -20,10 +20,10 @@
+ mkdir -p "$OBJ_DIR"
+ 
+ COMMON_FLAGS="-arch arm64 -isysroot $SDK -miphoneos-version-min=18.0 -fblocks -O2"
+-INCLUDES="-I$DXMT_ROOT/include -I$DXMT_ROOT/libs -I$DXMT_SRC/winemetal -I$DXMT_SRC/airconv"
+-INCLUDES_DIRECTX="-I$DXMT_ROOT/include/native/directx -I$DXMT_ROOT/include/native/windows"
+-INCLUDES_SHADERS="-I$BUILD_DIR/shader-headers"
+-LLVM_INCLUDES="-I$LLVM_BUILD/include -I$LLVM_SRC/include"
++INCLUDES=("-I$DXMT_ROOT/include" "-I$DXMT_ROOT/libs" "-I$DXMT_SRC/winemetal" "-I$DXMT_SRC/airconv")
++INCLUDES_DIRECTX=("-I$DXMT_ROOT/include/native/directx" "-I$DXMT_ROOT/include/native/windows")
++INCLUDES_SHADERS=("-I$BUILD_DIR/shader-headers")
++LLVM_INCLUDES=("-I$LLVM_BUILD/include" "-I$LLVM_SRC/include")
+ AIRCONV_DEFS="-D_FILE_OFFSET_BITS=64 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS"
+ CXX_FLAGS="-std=c++20 -fno-exceptions -fno-rtti"
+ 
+@@ -41,9 +41,7 @@
+ # (winemetal_unix.c:5084), so point it at the real symbol on the command line
+ # rather than editing either file.
+ MADEIRA_DEFS="-DDXMT_NATIVE=1 -DDXMT_MADEIRA=1 -DDXMT_IOS=1 -DDXMT_PAGE_SIZE=4096 -DNOMINMAX"
+-MADEIRA_INCLUDES="-I$DXMT_SRC/nativemetal -I$DXMT_ROOT/include -I$DXMT_ROOT/libs \
+- -I$DXMT_SRC/winemetal -I$DXMT_SRC/airconv -I$DXMT_SRC/util -I$DXMT_SRC/dxmt \
+- -I$DXMT_SRC/d3d9 -I$DXMT_SRC/d3d9/unix -I$DXMT_SRC/d3d9shim"
++MADEIRA_INCLUDES=("-I$DXMT_SRC/nativemetal" "-I$DXMT_ROOT/include" "-I$DXMT_ROOT/libs" "-I$DXMT_SRC/winemetal" "-I$DXMT_SRC/airconv" "-I$DXMT_SRC/util" "-I$DXMT_SRC/dxmt" "-I$DXMT_SRC/d3d9" "-I$DXMT_SRC/d3d9/unix" "-I$DXMT_SRC/d3d9shim")
+ # The frontend throws (MTLD3DError) and the imported code uses dynamic_cast,
+ # so it needs the two flags the rest of this archive is built without.
+ MADEIRA_CXX_FLAGS="-std=c++20 -fexceptions -frtti"
+@@ -64,7 +62,7 @@
+     # MADEIRA_ONLY=<name>: recompile one object only.
+     if [ -n "${MADEIRA_ONLY:-}" ] && [ "$name" != "$MADEIRA_ONLY" ]; then return 0; fi
+     printf "  %-40s " "$name"
+-    if xcrun -sdk iphoneos clang $COMMON_FLAGS -x objective-c $INCLUDES \
++    if xcrun -sdk iphoneos clang $COMMON_FLAGS -x objective-c "${INCLUDES[@]}" \
+         -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+@@ -86,11 +84,12 @@
+ }
+ 
+ compile_cxx() {
+-    local src=$1 name=$2 extra="${3:-}"
++    local src=$1 name=$2
++    shift 2
+     # MADEIRA_ONLY=<name>: recompile one object only.
+     if [ -n "${MADEIRA_ONLY:-}" ] && [ "$name" != "$MADEIRA_ONLY" ]; then return 0; fi
+     printf "  %-40s " "$name"
+-    if xcrun -sdk iphoneos clang++ $COMMON_FLAGS $CXX_FLAGS $INCLUDES $INCLUDES_DIRECTX $INCLUDES_SHADERS $LLVM_INCLUDES $AIRCONV_DEFS $extra \
++    if xcrun -sdk iphoneos clang++ $COMMON_FLAGS $CXX_FLAGS "${INCLUDES[@]}" "${INCLUDES_DIRECTX[@]}" "${INCLUDES_SHADERS[@]}" "${LLVM_INCLUDES[@]}" $AIRCONV_DEFS "$@" \
+         -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+@@ -104,7 +103,7 @@
+     if [ -n "${MADEIRA_ONLY:-}" ] && [ "$name" != "$MADEIRA_ONLY" ]; then return 0; fi
+     printf "  %-40s " "$name"
+     if xcrun -sdk iphoneos clang++ $COMMON_FLAGS $MADEIRA_CXX_FLAGS $MADEIRA_WARNINGS \
+-        $MADEIRA_INCLUDES $INCLUDES_DIRECTX $INCLUDES_SHADERS $MADEIRA_DEFS $extra \
++        "${MADEIRA_INCLUDES[@]}" "${INCLUDES_DIRECTX[@]}" "${INCLUDES_SHADERS[@]}" $MADEIRA_DEFS $extra \
+         -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+@@ -117,7 +116,7 @@
+     if [ -n "${MADEIRA_ONLY:-}" ] && [ "$name" != "$MADEIRA_ONLY" ]; then return 0; fi
+     printf "  %-40s " "$name"
+     if xcrun -sdk iphoneos clang $COMMON_FLAGS -std=c11 $MADEIRA_WARNINGS \
+-        $MADEIRA_INCLUDES $INCLUDES_DIRECTX $INCLUDES_SHADERS $MADEIRA_DEFS $extra \
++        "${MADEIRA_INCLUDES[@]}" "${INCLUDES_DIRECTX[@]}" "${INCLUDES_SHADERS[@]}" $MADEIRA_DEFS $extra \
+         -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+@@ -130,11 +129,12 @@
+ # in-process. Guarded: the converter package is a locally supplied dependency
+ # and the DXMT build must not start failing when it is absent.
+ compile_objcxx_arc() {
+-    local src=$1 name=$2 extra="${3:-}"
++    local src=$1 name=$2
++    shift 2
+     # MADEIRA_ONLY=<name>: recompile one object only.
+     if [ -n "${MADEIRA_ONLY:-}" ] && [ "$name" != "$MADEIRA_ONLY" ]; then return 0; fi
+     printf "  %-40s " "$name"
+-    if xcrun -sdk iphoneos clang++ $COMMON_FLAGS -std=c++20 -fobjc-arc -x objective-c++ $extra \
++    if xcrun -sdk iphoneos clang++ $COMMON_FLAGS -std=c++20 -fobjc-arc -x objective-c++ "$@" \
+         -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+@@ -145,7 +145,7 @@
+    source "$BUILD_DIR/../madeira-d3d12/deps.sh"; then
+     echo "=== madeira-d3d12 canary (Objective-C++, Metal Shader Converter) ==="
+     compile_objcxx_arc "$REPO_ROOT/madeira-d3d12/tests/native/msc_canary.mm" \
+-                       msc_canary "-DIR_PRIVATE_IMPLEMENTATION -I$MSC_INCLUDE"
++                       msc_canary -DIR_PRIVATE_IMPLEMENTATION "-I$MSC_INCLUDE"
+     # The shader caches' converter identity (madeira_ir_unix.mm, MAD_SC_BUILD):
+     # a hash of everything that shapes a conversion -- the service and the IR
+     # ABI, this script (its compiler flags), DXMT's AIR compiler and DXBC
+@@ -174,7 +174,8 @@
+     # in-tree AIR compiler, which is linked into this same archive, so the shim
+     # includes the compiler's real header rather than restating its structs.
+     compile_objcxx_arc "$REPO_ROOT/madeira-d3d12/src/unix/madeira_ir_unix.mm" \
+-                       madeira_ir_unix "-I$MSC_INCLUDE -I$REPO_ROOT/madeira-d3d12/src $INCLUDES $INCLUDES_DIRECTX -DMADEIRA_IR_CONVERTER_ID=\"$CONVERTER_ID\""
++                       madeira_ir_unix "-I$MSC_INCLUDE" "-I$REPO_ROOT/madeira-d3d12/src" \
++                       "${INCLUDES[@]}" "${INCLUDES_DIRECTX[@]}" "-DMADEIRA_IR_CONVERTER_ID=\"$CONVERTER_ID\""
+     # ml1011: the input-layout resolver, plain C++ because DXBCParser's signature
+     # reader includes a Windows shim whose BOOL clashes with Objective-C's.
+     compile_cxx "$REPO_ROOT/madeira-d3d12/src/unix/madeira_sm5_ia.cpp" \
+@@ -233,7 +234,7 @@
+     # ShaderBinary uses `throw`, so we can't use -fno-exceptions from CXX_FLAGS.
+     printf "  %-40s " "$name"
+     if xcrun -sdk iphoneos clang++ $COMMON_FLAGS -std=c++20 -fno-rtti \
+-            $INCLUDES $INCLUDES_DIRECTX $AIRCONV_DEFS \
++            "${INCLUDES[@]}" "${INCLUDES_DIRECTX[@]}" $AIRCONV_DEFS \
+             -c "$DXMT_ROOT/libs/DXBCParser/$cpp" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+         echo "OK"; SUCCEEDED=$((SUCCEEDED+1))
+     else
+--- a/build/freetype-ios/build.sh
++++ b/build/freetype-ios/build.sh
+@@ -25,6 +25,7 @@
+   -DCMAKE_OSX_DEPLOYMENT_TARGET=17.0 \
+   -DCMAKE_OSX_SYSROOT="$(xcrun --sdk iphoneos --show-sdk-path)" \
+   -DCMAKE_BUILD_TYPE=Release \
++  -DHAVE_UNISTD_H=ON -DHAVE_FCNTL_H=ON \
+   -DBUILD_SHARED_LIBS=OFF \
+   -DFT_DISABLE_ZLIB=ON -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_PNG=ON \
+   -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_BROTLI=ON \
+--- a/tools/build/build-wine.sh
++++ b/tools/build/build-wine.sh
+@@ -23,20 +23,5 @@
+ 
+ # The iOS static libraries only consume config.h, the build tools and the
+ # widl-generated headers, so build just those instead of every PE module.
+-make -C "$WINE/build-macos" -j"$JOBS" tools/all tools/widl/all tools/winebuild/all include/all
++make -C "$WINE/build-macos" -j"$JOBS" tools/widl/all include/all
+ 
+-# Madeira's ntdll iOS build currently includes generated dwrite headers from a
+-# directory named build-arm64ec. Configure that tree reproducibly and build only
+-# the generated headers required by the iOS static libraries. The shared
+-# windows-runtime stage rebuilds the PE half before packaging.
+-if [[ ! -f "$WINE/build-arm64ec/Makefile" ]]; then
+-  echo "Configuring Wine (ARM64EC headers)..."
+-  mkdir -p "$WINE/build-arm64ec"
+-  (
+-    cd "$WINE/build-arm64ec"
+-    ../configure --enable-archs=arm64ec --without-x --disable-tests \
+-      --without-freetype --without-gnutls --enable-winegstreamer
+-  )
+-fi
+-
+-make -C "$WINE/build-arm64ec" -j"$JOBS" include/dwrite.h include/dwrite_3.h
+--- a/build/ntdll-unix/build.sh
++++ b/build/ntdll-unix/build.sh
+@@ -148,11 +148,9 @@
+ # __wine_unix_call from dwrite.dll failed and get_glyph_bbox never ran —
+ # every glyph run reported an EMPTY bbox and Chromium drew no text at all.
+ # freetype is static here, so dwrite_freetype_ios.c rewrites dlopen/dlsym.
+-# dwrite.h/dwrite_3.h are widl-generated and only exist in the arm64ec
+-# build tree, so that include dir is named explicitly here.
++# WIDL generates dwrite.h and dwrite_3.h in the host build include directory.
+ compile_unixlib "$BUILD_DIR/dwrite_freetype_ios.c" "dwrite_unixlib" "dwrite" \
+-    -I"$WINE_SRC/dlls/dwrite" -I"$REPO_ROOT/research/freetype/include" \
+-    -I"$REPO_ROOT/wine/build-arm64ec/include"
++    -I"$WINE_SRC/dlls/dwrite" -I"$REPO_ROOT/research/freetype/include"
+ compile_unixlib "$CRYPTO_DIR/crypt32_unixlib_ios.c" "crypt32_unixlib" "crypt32" \
+     -I"$WINE_SRC/dlls/crypt32" -I"$GNUTLS_PREFIX/include" \
+     -include "$CRYPTO_DIR/ios_gnutls_shim.h" \
+@@ -233,7 +231,7 @@
+     FAILED_FILES="$FAILED_FILES wg_parser_apple_ios"
+ fi
+ 
+-for src in $WINE_SRC/dlls/ntdll/unix/*.c; do
++for src in "$WINE_SRC"/dlls/ntdll/unix/*.c; do
+     name=$(basename "$src" .c)
+ 
+     # Use patched versions for specific files
+@@ -289,6 +287,7 @@
+ echo "Results: $SUCCEEDED succeeded, $FAILED failed"
+ if [ -n "$FAILED_FILES" ]; then
+     echo "Failed:$FAILED_FILES"
++    exit 1
+ fi
+ 
+ echo ""
+--- a/build/win32u-unix/build.sh
++++ b/build/win32u-unix/build.sh
+@@ -75,7 +75,7 @@
+ 
+ # All *.c files except main.c (main.c is the PE side entry — lives in win32u.dll).
+ # dibdrv/*.c compile as their own translation units.
+-for src in $WINE_SRC/dlls/win32u/*.c $WINE_SRC/dlls/win32u/dibdrv/*.c; do
++for src in "$WINE_SRC"/dlls/win32u/*.c "$WINE_SRC"/dlls/win32u/dibdrv/*.c; do
+     name=$(basename "$src" .c)
+ 
+     # main.c is PE-side (DllMain, syscall PE wrappers) — skip.

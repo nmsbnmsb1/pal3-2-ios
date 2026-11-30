@@ -1,0 +1,163 @@
+{
+  "fonts": {
+    "file": {
+      "bytes": 18214352,
+      "path": "inputs/fonts/simsun.ttc",
+      "sha256": "ca2a6662eb28f02e80bcde33f3dfdd8dbf7369feae36f326b3661e2d9f84f865"
+    },
+    "manifest": {
+      "path": "inputs/fonts/windows-fonts.json",
+      "sha256": "7d561154bab635641a31ba08795f257ce81be3066085fe4534fd6eedfde3fb61"
+    },
+    "readme": {
+      "path": "inputs/fonts/README.md",
+      "sha256": "2df00849a5ca7e9c1ad9f84663082d380bd8a712ebb50f5715df2bc86eac88d9"
+    },
+    "wine_prefix_archive_sha256": "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
+  },
+  "pal3_support": {
+    "pal3patch_release": {
+      "url": "https://github.com/zhangboyang/PAL3patch/releases/download/v5.1/PAL3patch_20250601.7z",
+      "sha256": "1f6c0094c6394870e2f730113e1d465fe3b50206ab23b6967e3444df4d057cdb",
+      "members": {
+        "zhangboyang-PAL3patch/PAL3.dll": "仙剑三分辨率补丁/PAL3.dll",
+        "zhangboyang-PAL3patch/PAL3patch.dll": "仙剑三分辨率补丁/PAL3patch.dll",
+        "zhangboyang-PAL3patch/config.ini": "仙剑三分辨率补丁/config.ini",
+        "zhangboyang-PAL3patch/PAL3patch.conf": "仙剑三分辨率补丁/PAL3patch.conf"
+      },
+      "config_overrides": {
+        "showabout=1": "showabout=0",
+        "uireplacefont_facename=default": "uireplacefont_facename=freetype:C:/windows/fonts/simsun.ttc|0",
+        "uireplacefont_bold=-1,-1,-1": "uireplacefont_bold=1,1,1",
+        "loadplugins=1": "loadplugins=2"
+      }
+    },
+    "manifest": {
+      "files": 4,
+      "path": "inputs/pal3-support/manifest.json",
+      "sha256": "3df5a9a4ca5d86e051b971cf27a4ac487bbd741f32a8eaea7ec46a5d4ef250b2"
+    }
+  },
+  "runtime": {
+    "manifest": {
+      "path": "tools/runtime-manifest.json",
+      "sha256": "0c8ea6aec57d36dc1c1064c799886a9955329afb35fccf1ca25001f7413dcea7"
+    }
+  },
+  "schema": 2,
+  "source": {
+    "app_icon": {
+      "bytes": 1374943,
+      "path": "inputs/app-assets/AppIcon-1024.png",
+      "sha256": "e87488b71f2c9f104513a77a98742695f6ad5e7c214d227dec37a19e8b59c9e7"
+    },
+    "binary_root": "prebuilt",
+    "generated_input_sha256": {
+      "FEX/build-ios/include/FEXCore/Config/ConfigOptions.inl": "2dbfb64ebbd4c52d5840dec3b687b14c2ed7de61d48ae42c4d566d81262adbd4",
+      "FEX/build-ios/include/FEXCore/Config/ConfigValues.inl": "1e4c89fcc549320e4f998f1fa9f98137aba0af86032e860754530e8b62b37eac",
+      "FEX/build-ios/include/FEXCore/IR/IRDefines.inc": "a66df4d21a2fe932d8abc6cec8e28e13821ffb5d5a6b1d58eb805ffd31996a75",
+      "FEX/build-ios/include/FEXCore/IR/IRDefines_Dispatch.inc": "5dd6e1e84c19907fc9c7956a2ad54d2a604b6b51c5c0567556cae94e561cb9ef"
+    },
+    "stikjit_release": {
+      "archive_bytes": 1748460,
+      "archive_filename": "StikJIT-1.9.0.xcframework.zip",
+      "archive_sha256": "806664393770c68e75f2b6429955bfdd88cfaad09fec2ba70f8ed615ff90c060",
+      "url": "https://github.com/StikDebug/StikJIT/releases/download/1.9.0/StikJIT.xcframework.zip"
+    },
+    "linked_binary_sha256": {
+      "FEX/build-ios/External/SoftFloat-3e/libsoftfloat_3e.a": "ef2e564d4df791d3781d77abb411bb5732c42e822079b6818e6a52b58beed766",
+      "FEX/build-ios/External/cephes/libcephes_128bit.a": "900701ca9b7975bfbb8b70f41e839bde0fac60cfea4a589d17f1fedf51317aac",
+      "FEX/build-ios/External/fmt/libfmt.a": "8c9ac55b8e70c20ae9f32b355d67727449e957362c86e87c309262493f5ca2b9",
+      "FEX/build-ios/External/xxhash/cmake_unofficial/libxxhash.a": "8e5af892ae03711087530d5cc08d674a2e37676c8f484a555ae4f593d3d583f7",
+      "FEX/build-ios/FEXCore/Source/libFEXCore.a": "e372dcc1034962cd8312e385402466d94c78676cc2b2e3705f64e05f0b534faa",
+      "FEX/build-ios/FEXCore/Source/libFEXCore_Base.a": "372b6589040c4d9fc7921679a4eb537d09def5d52949acd96499a849803cb495",
+      "FEX/build-ios/FEXCore/Source/libJemallocLibs.a": "108e964d8ffcd5525c639285342c10992282b4ed578720a24c6d6c34323b0af3",
+      "app/Madeira/libavcodec.a": "ba2937d5f6f1fd71d14f63338e46734b86d6cf78fcc2f321de6acf7b87ce697b",
+      "app/Madeira/libavformat.a": "7dee3758dc90ed19fd54f1ba9674732589cca96114d4273c4618aac4a7537085",
+      "app/Madeira/libavutil.a": "8595ac2187821c689434febde32eab895597bdf63903d5416a514f09ec114148",
+      "app/Madeira/libdxmt_combined.a": "cc1aa1c8e7e17a3c049e9362a6909a7d571aaea0fb21862420be0c7e778db102",
+      "app/Madeira/libmadeira_rppairing.a": "045d31fedff9f488e50cd946198dd7c0331ac614f5d47742471a0d9c340172c4",
+      "app/Madeira/libntdll_unix.a": "13a33844fc52a98d1f03295c3979610feded9e0c8afe0d827bef8d9c431247c4",
+      "app/Madeira/libswresample.a": "6e06a734f74e13455c60c63aaeeeb93140a59626fdd0c1d0735e2b35b1ef3e6d",
+      "app/Madeira/libwin32u_unix.a": "ec664baed9a152c2e1e858aa1ae9dcf62bd391303f9bb396396861f54e62f02a",
+      "app/Madeira/libwineserver.a": "be71af4d08b4033565b3119bae93a81d55de61768d7fe34415252b9c14279e7e"
+    },
+    "patch": {
+      "bytes": 162591,
+      "path": "patches/madeira-v0.2.0-pal3.patch",
+      "sha256": "be20f2d51df3f540d4db66b9c8b64b41315686c932af2922a9db7fc700a4f923"
+    },
+    "prebuilt_source_note": "The stored legacy hashes document previous binaries and identify the expected Xcode input paths. Current outputs are built from source and recorded by SHA-256 in each run's native-build.json.",
+    "native_sources": {
+      "freetype": {
+        "commit": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+        "url": "https://codeload.github.com/freetype/freetype/tar.gz/42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+        "archive": "downloads/freetype.tar.gz",
+        "prefix": "freetype-42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+        "sha256": "68ce87bb59ea209eb7350f41a94a27519ce16b37011b475a1e62d4abee154b66"
+      },
+      "llvm": {
+        "commit": "8dfdcc7b7bf66834a761bd8de445840ef68e4d1a",
+        "url": "https://codeload.github.com/llvm/llvm-project/tar.gz/8dfdcc7b7bf66834a761bd8de445840ef68e4d1a",
+        "archive": "downloads/llvm-project.tar.gz",
+        "prefix": "llvm-project-8dfdcc7b7bf66834a761bd8de445840ef68e4d1a",
+        "subtrees": [
+          "llvm",
+          "cmake",
+          "third-party"
+        ],
+        "sha256": "b7f15ee379144b0c26a64ff9a1f27d0ea341a0db0c91b71c66bbfa8b310788ac"
+      }
+    },
+    "source_files": {
+      "app/Madeira/libgmp.a": {
+        "bytes": 910184,
+        "sha256": "f18cb8a43bc3c3d325ace81226805f93d95340ced2ddb31ce0fdae23c16d1d65"
+      },
+      "app/Madeira/libgnutls.a": {
+        "bytes": 4420488,
+        "sha256": "1d514008193616c017131714e74b585d8e09753c3681875a128db93cd2abaf7b"
+      },
+      "app/Madeira/libhogweed.a": {
+        "bytes": 1142280,
+        "sha256": "4d9fcff6ce96b6feb72d39602b5f499fb052cfba911993fb70d3be8bc0fdfca1"
+      },
+      "app/Madeira/libnettle.a": {
+        "bytes": 1586904,
+        "sha256": "6608d26cf9317940e90932f621536450c62218ac3c108aa0de003a1c3a9b9964"
+      },
+      "app/Madeira/prefix-template.tar.gz": {
+        "bytes": 787600,
+        "sha256": "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
+      }
+    },
+    "release_url": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0",
+    "repo_url": "https://github.com/willfaust/Madeira.git",
+    "required_submodules": {
+      "FEX": "1dc6ed4932bd231df1c53dd7b8043ffdee0ac34a",
+      "FEX/External/fmt": "407c905e45ad75fc29bf0f9bb7c5c2fd3475976f",
+      "FEX/External/range-v3": "ca1388fb9da8e69314dda222dc7b139ca84e092f",
+      "FEX/External/unordered_dense": "3234af2c03549bc85656bfd3a86993bf1cd8aef1",
+      "FEX/External/xxhash": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "wine": "80c859a76e1073bd41095b1b0abc43135efdd475",
+      "dxmt": "1f617cd5bbe7a71bc0ad9083589cb44c747cdc9b",
+      "dxmt/external/nvapi": "d08488fcc82eef313b0464db37d2955709691e94",
+      "dxmt/include/native/directx": "9df86f2341616ef1888ae59919feaa6d4fad693d"
+    },
+    "stikjit_xcframework_sha256": {
+      "Info.plist": "34d708cee66d4125b6d96fca1f759338ec615d2ef5a70a4a869099c1a73aac5b",
+      "ios-arm64/StikJIT.framework/Headers/StikJIT-Swift.h": "073c54a49b0bfd08131ae38fb470b56fe7a8757501663fbbae7b1d0e85a1f5df",
+      "ios-arm64/StikJIT.framework/Modules/StikJIT.swiftmodule/arm64-apple-ios.abi.json": "d63b0675c3eeeebef0dbc597a77ba3ce8826af32ce201b533d64f2f3a0c8f0d4",
+      "ios-arm64/StikJIT.framework/Modules/StikJIT.swiftmodule/arm64-apple-ios.private.swiftinterface": "695e75f6c6c021dbd0c23086767a3c659c7851fa0a6dbd6dbeec05e8e5ea3121",
+      "ios-arm64/StikJIT.framework/Modules/StikJIT.swiftmodule/arm64-apple-ios.swiftdoc": "96405a39f385d49218bb4477534697761946a65b081f4ef34ef1315570ded7db",
+      "ios-arm64/StikJIT.framework/Modules/StikJIT.swiftmodule/arm64-apple-ios.swiftinterface": "695e75f6c6c021dbd0c23086767a3c659c7851fa0a6dbd6dbeec05e8e5ea3121",
+      "ios-arm64/StikJIT.framework/Modules/module.modulemap": "58c3cff9a8e501fc51d3cf65c2fca5c91be796668cdd61aaf0b428144cf92207",
+      "ios-arm64/StikJIT.framework/StikJIT": "f15ad5c6766fa07d545be283c1c99eccde6a8baa97d73978a09ec080ca6381df",
+      "ios-arm64/StikJIT.framework/legacy.js": "787df4678ca17fd100a1d002203bfac8771fae062175aa510da8d6af9f8167ec",
+      "ios-arm64/StikJIT.framework/universal.js": "753e7bba37913cd6c4e68b399735a8c9a7b8d475ba04d8b36ce1afd6678c9fbc"
+    },
+    "tag": "v0.2.0",
+    "tag_commit": "5fda6a0e9543e5de1df010aff35748ab913fd0d9",
+    "upstream_source_note": "Source from the exact upstream v0.2.0 tag commit. FEX and its required header submodules are pinned by the tag/submodule gitlinks; build uses the checked-in project patch and hash-pinned link inputs rather than rebuilding Wine/FEX/DXMT/Mesa."
+  }
+}
